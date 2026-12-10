@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orasta Mirdadoeva Portfolio</title>
+<meta name="claude:search" content="Personal portfolio website of Orasta Mirdadoeva, a software developer and C# specialist, in deep night navy and sky blue with elegant serif headlines. Visitors scroll through a hero with her portrait and floating code cards, an about section, a 3D photo carousel of community moments, interactive demos of finance, SQL and Python work, draggable skill bubbles, a dial-style career timeline and contact details. Similar to an award-style developer portfolio.">
+<meta name="description" content="Orasta Mirdadoeva, software developer and C# specialist. C#, .NET, ASP.NET Core, Blazor, SQL Server and Python.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<style>
+/* VOICE   occasion: a calm, premium personal site
+   IDEA    a gallery screening at night: dark rooms, lit screens, one blue spotlight on the developer
+   PICTURE Orasta's cut-out portrait in blue light, surrounded by floating code and report cards
+   COLOUR  night navy #0a1024, sky blue #3d7bea, mist #dbe7f7, pale gold accent
+   TYPE    Instrument Serif display + Inter text, JetBrains Mono labels, a script signature
+   LAYOUT  full-bleed hero scene, then alternating dark and light bands */
+:root{--night:#0a1024;--line:rgba(200,214,255,.14);--txt:#e8ecf6;--mute:#8d97b3;--sky:#3d7bea;--sky2:#8fb8ff;--ink:#0f1730;--gold:#e8d9a8;--serif:"Instrument Serif",Georgia,serif;--sans:Inter,system-ui,-apple-system,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;--script:"Mrs Saint Delafield","Brush Script MT",cursive;--cond:Anton,Impact,"Arial Narrow",sans-serif;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--night);color:var(--txt);font:16px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;line-height:1.02;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+.band{padding:clamp(72px,10vw,140px) 0;position:relative}
+.eye{font:500 11px/1.4 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--mute);display:flex;align-items:center;gap:12px;margin:0}
+.eye::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor;flex:none}
+.eye.ln::after{content:"";flex:1;height:1px;background:currentColor;opacity:.3}
+.sig{font-family:var(--script);font-size:46px;line-height:1;font-weight:400}
+.pill{display:inline-flex;align-items:center;gap:14px;height:52px;padding:0 24px 0 7px;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.05);font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--txt);transition:background .3s}
+.pill i{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--sky);color:#fff;font-style:normal;font-size:16px;transition:transform .3s}
+.pill:hover{background:rgba(255,255,255,.1)}.pill:hover i{transform:rotate(-45deg)}
+.cbtn{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:transparent;color:inherit;font-size:18px;cursor:pointer;transition:background .25s,border-color .25s,color .25s}
+.cbtn:hover{background:var(--sky);border-color:var(--sky);color:#fff}
+.rv{transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
+.js .rv:not(.in){opacity:0;transform:translateY(30px)}
+:focus-visible{outline:2px solid var(--sky2);outline-offset:3px}
+@keyframes up{from{opacity:0;transform:translateY(40px)}}
+@keyframes fd{from{opacity:0;transform:translateY(10px)}}
+.fade{animation:fd .6s both}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .4s,border-color .4s;border-bottom:1px solid transparent}
+.nav.s{background:rgba(10,16,36,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:20px;position:relative}
+.logo{font:600 19px var(--sans);letter-spacing:-.02em}
+.logo b{color:var(--sky);font-weight:600}
+.links{display:flex;gap:clamp(16px,2.6vw,36px);font-size:13px;color:#c4cbe0}
+.links a{position:relative;padding:8px 0}
+.links a::after{content:"";position:absolute;left:0;right:100%;bottom:2px;height:1px;background:currentColor;transition:right .3s}
+.links a:hover,.links a.act{color:#fff}
+.links a:hover::after,.links a.act::after{right:0}
+.mbtn{display:none;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:transparent;cursor:pointer;place-content:center;gap:5px}
+.mbtn span{display:block;width:16px;height:1.5px;background:var(--txt)}
+@media(max-width:760px){.mbtn{display:grid}.links{display:none;position:absolute;top:66px;left:max(5vw,16px);right:max(5vw,16px);flex-direction:column;gap:0;padding:8px 20px;border-radius:18px;background:rgba(14,22,48,.97);border:1px solid var(--line);font-size:16px}.links.o{display:flex}.links a{padding:13px 0;border-bottom:1px solid var(--line)}.links a:last-child{border:0}}
+</style>
+<nav class="nav" id="nav"><div class="wrap">
+<a href="#top" class="logo">orasta<b>.</b></a>
+<div class="links" id="links"><a href="#about">About</a><a href="#moments">Moments</a><a href="#work">Work</a><a href="#skills">Skills</a><a href="#journey">Journey</a><a href="#contact">Contact</a></div>
+<button class="mbtn" id="mbtn" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+</div></nav>
+
+<style>
+.hero{position:relative;min-height:max(680px,100svh);overflow:hidden;background:radial-gradient(34% 52% at 56% 70%,#22408c 0%,rgba(34,64,140,0) 72%),radial-gradient(36% 40% at 88% 8%,rgba(61,123,234,.16),transparent 70%),linear-gradient(180deg,#0b1229,#0a1024 70%,#0c1430)}
+.scene{position:absolute;inset:0;--mx:0;--my:0}
+.fc{position:absolute;z-index:1;transform:translate3d(calc(var(--mx)*var(--d)*1px),calc(var(--my)*var(--d)*1px),0);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.fl{border-radius:10px;overflow:hidden;box-shadow:0 30px 60px -24px rgba(0,0,0,.7);animation:up 1.2s var(--dl,0s) both,fl 9s calc(var(--dl,0s) + 1.2s) ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-12px) rotate(.4deg)}}
+.c1{left:4%;top:16%;width:27%;--d:-14;--dl:.15s}
+.c2{left:40%;top:10%;width:19%;--d:8;--dl:.3s}
+.c3{left:67%;top:14%;width:21%;--d:-10;--dl:.45s}
+.c4{right:2.5%;top:13%;--d:16;--dl:.6s}
+.c1,.c2,.c3{container-type:inline-size}
+.code{background:#0f1530;border:1px solid var(--line);font:400 3.1cqw/1.7 var(--mono);color:#c9d3ef}
+.ctb{display:flex;gap:1.6cqw;align-items:center;padding:2.6cqw 4cqw;border-bottom:1px solid var(--line);font-size:2.8cqw;color:var(--mute)}
+.ctb i{width:2cqw;height:2cqw;border-radius:50%;background:#2a3560}
+.ctb span{margin-left:auto}
+.code pre{margin:0;padding:4cqw 5cqw 5cqw;font:inherit;white-space:pre;overflow:hidden}
+.code .k{color:#8fb8ff}.code .f{color:#e8d9a8}.code .c{color:#7d88a8}
+.rep{background:#f2efe8;color:#141b33;padding:6cqw}
+.rh{display:flex;justify-content:space-between;align-items:center;gap:3cqw;margin:0;font:600 5cqw var(--sans)}
+.rh span{font:500 3.6cqw var(--mono);background:#dff0e4;color:#1f6b3d;padding:1.2cqw 3cqw;border-radius:9cqw;white-space:nowrap}
+.bars{display:flex;align-items:flex-end;gap:3cqw;height:34cqw;margin:6cqw 0 4cqw;border-bottom:1px solid #d6d1c4}
+.bars i{flex:1;background:#b6cdf3;border-radius:1.4cqw 1.4cqw 0 0}.bars i:last-child{background:var(--sky)}
+.rf{display:flex;justify-content:space-between;align-items:baseline;margin:0;font:500 3.8cqw var(--mono);color:#6b7390}
+.rf b{color:#141b33;font:400 7.4cqw var(--serif)}
+.phc{position:relative;aspect-ratio:3/2}
+.phc img{width:100%;height:100%;object-fit:cover;object-position:62% 45%}
+.phc span{position:absolute;left:10px;bottom:10px;font:500 10px var(--mono);letter-spacing:.12em;text-transform:uppercase;background:rgba(10,16,36,.75);padding:6px 9px;border-radius:99px}
+.vt{background:#111a39;border:1px solid var(--line);padding:16px 14px;width:clamp(92px,8.6vw,124px)}
+.vt b{display:block;font:400 clamp(22px,2.3vw,32px)/.96 var(--cond);color:#ece4cc;text-transform:uppercase;letter-spacing:.01em}
+.vt span{display:block;margin-top:12px;font:500 10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.bw{position:absolute;z-index:2;left:0;right:0;bottom:0;height:84%;display:flex;justify-content:center;align-items:flex-end;padding-left:12%;pointer-events:none}
+.bust{height:100%;width:auto;max-width:none;animation:up 1.4s .1s both}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:34%;z-index:3;background:linear-gradient(180deg,rgba(10,16,36,0),rgba(10,16,36,.9));pointer-events:none}
+.htxt{position:absolute;z-index:4;left:max(5vw,16px);bottom:9%;animation:up 1.2s .5s both}
+.htxt h1{font-size:clamp(40px,4.6vw,72px);margin:18px 0 30px;text-shadow:0 2px 30px rgba(10,16,36,.7)}
+.hside{position:absolute;z-index:4;right:max(5vw,16px);bottom:12%;width:250px;color:#c9d0e4;font-size:15px;animation:up 1.2s .7s both}
+.hside p{margin:0 0 6px}
+.hside .sig{color:#e8ecf6}
+@media(max-width:1100px){.hside{display:none}}
+@media(max-width:900px){.c4,.c2{display:none}.c3{left:auto;right:-3%;width:30%}.c1{width:34%}.bw{padding-left:36%}}
+@media(max-width:600px){.c1{left:-6%;top:11%;width:56%}.c3{right:-6%;top:15%;width:48%}.bw{height:42%;padding-left:28%}.htxt{bottom:auto;top:29%;right:16px}.htxt h1{margin:14px 0 22px}}
+</style>
+<header class="hero" id="top">
+<div class="scene" id="scene">
+ <div class="fc c1"><div class="fl code"><div class="ctb"><i></i><i></i><i></i><span>LedgerService.cs</span></div><pre><span class="k">public decimal</span> <span class="f">Balance</span>(Ledger ledger)
+{
+    <span class="k">var</span> debit  = ledger.<span class="f">Sum</span>(e =&gt; e.Debit);
+    <span class="k">var</span> credit = ledger.<span class="f">Sum</span>(e =&gt; e.Credit);
+    <span class="k">return</span> debit - credit; <span class="c">// 0.00 ✓</span>
+}</pre></div></div>
+ <div class="fc c2"><div class="fl rep"><p class="rh">November report<span>Balanced ✓</span></p><div class="bars"><i style="height:46%"></i><i style="height:62%"></i><i style="height:55%"></i><i style="height:74%"></i><i style="height:68%"></i><i style="height:92%"></i></div><p class="rf"><span>Difference</span><b>0.00</b></p></div></div>
+ <div class="fc c3"><div class="fl phc"><img src="img/devfest.webp" alt="Orasta on stage at DevFest 2025"><span>DevFest 2025</span></div></div>
+ <div class="fc c4"><div class="fl vt"><b>Code<br>that<br>adds up</b><span>since 2022</span></div></div>
+</div>
+<div class="bw"><img class="bust" src="img/orasta.webp" alt="Portrait of Orasta Mirdadoeva"></div>
+<div class="htxt">
+ <p class="eye">Hi, I'm Orasta</p>
+ <h1>Software Developer<br>&amp; C# Specialist</h1>
+ <a class="pill" href="#work"><i>→</i>See my work</a>
+</div>
+<div class="hside"><p>I build web apps in C# and .NET with the precision of a former chemist and accountant.</p><span class="sig">Orasta</span></div>
+</header>
+
+<style>
+.why{background:radial-gradient(46% 60% at 50% 50%,#17244f,transparent 72%),var(--night)}
+.wg{--g:clamp(28px,6vw,96px);display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,360px) minmax(0,1fr);grid-template-areas:"a c b" "d c e";gap:64px var(--g);align-items:center}
+.st{position:relative;max-width:300px}
+.st b{display:block;font:400 clamp(56px,6.6vw,96px)/1 var(--serif);white-space:nowrap;font-variant-numeric:tabular-nums}
+.st span{display:block;margin-top:12px;font:500 11px/1.7 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.s1{grid-area:a;justify-self:end}.s2{grid-area:d;justify-self:end}.s3{grid-area:b;justify-self:start}.s4{grid-area:e;justify-self:start}
+.cn{position:absolute;top:42%;height:1px;width:calc(var(--g) - 18px);background:rgba(200,214,255,.35)}
+.cn::after{content:"";position:absolute;top:-3px;width:7px;height:7px;border-radius:50%;background:var(--sky2)}
+.s1 .cn,.s2 .cn{left:calc(100% + 10px);transform-origin:left}.s1 .cn{transform:rotate(14deg)}.s2 .cn{transform:rotate(-14deg)}
+.s3 .cn,.s4 .cn{right:calc(100% + 10px);transform-origin:right}.s3 .cn{transform:rotate(-14deg)}.s4 .cn{transform:rotate(14deg)}
+.s1 .cn::after,.s2 .cn::after{right:-3px}.s3 .cn::after,.s4 .cn::after{left:-3px}
+.archc{grid-area:c;position:relative;border-radius:999px 999px 22px 22px;padding:clamp(56px,6vw,76px) 30px 30px;min-height:520px;display:flex;flex-direction:column;background:linear-gradient(180deg,#2b5fd3 0%,#5b8de6 36%,#a7c4f1 70%,#e6eefa 100%);color:var(--ink);box-shadow:0 40px 90px -40px rgba(61,123,234,.6)}
+.archc .eye{color:#dfe9ff}
+.archc h2{color:#fff;font-size:clamp(44px,4.2vw,58px);margin:18px 0 0}
+.archc p{margin:auto 0 0;padding-top:30px;font-size:15px;line-height:1.55;color:#1d2a4d}
+.archc .sig{color:#16224a;margin-top:12px}
+@media(max-width:820px){.wg{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"c c" "a b" "d e";gap:44px 24px}.cn{display:none}.st{justify-self:start!important}.archc{min-height:440px;max-width:380px;width:100%;justify-self:center}}
+</style>
+<section class="band why" id="why" aria-label="Why me">
+<div class="wrap wg">
+ <div class="st s1 rv"><b data-n="4" data-s="+">4+</b><span>Years building software in C# and Python</span><i class="cn"></i></div>
+ <div class="st s2 rv"><b data-n="3">3</b><span>Careers: chemistry, accounting, code</span><i class="cn"></i></div>
+ <div class="archc rv"><p class="eye">Why me</p><h2>Code that adds up</h2><p>Chemistry taught me to measure twice. Accounting taught me that every number has to balance. I bring both habits to every line of C# I write.</p><span class="sig">Orasta</span></div>
+ <div class="st s3 rv"><b data-n="4">4</b><span>Years keeping the books as an accountant</span><i class="cn"></i></div>
+ <div class="st s4 rv"><b>2025</b><span>TechWomen finalist, women in STEM program</span><i class="cn"></i></div>
+</div>
+</section>
+
+<style>
+.about{background:linear-gradient(165deg,#e8eff9 0%,#d3e1f5 55%,#bfd3f1 100%);color:var(--ink)}
+.ag{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(36px,6vw,96px);align-items:center}
+.pframe{margin:0;position:relative;aspect-ratio:4/5;border-radius:999px 999px 20px 20px;overflow:hidden;background:#2a62d8}
+.pframe img{width:100%;height:100%;object-fit:cover;object-position:50% 35%}
+.pframe::after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(180deg,transparent,rgba(15,23,48,.7))}
+.pframe figcaption{position:absolute;left:0;right:0;bottom:16px;z-index:3;text-align:center;font:500 11px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:#fff}
+.about .eye{color:#4a5675}
+.about h2{font-size:clamp(30px,3.5vw,50px);line-height:1.1;margin:24px 0}
+.about h2 em{color:#a87b1f}
+.lede{max-width:62ch;color:#34405f;margin:0}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:22px;margin:38px 0 0;border-top:1px solid rgba(15,23,48,.15);padding-top:24px}
+.facts dt{font:400 32px/1 var(--serif);white-space:nowrap}
+.facts dd{margin:8px 0 0;font:500 11px/1.6 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#56617f}
+@media(max-width:820px){.ag{grid-template-columns:1fr}.pframe{max-width:340px;width:84%;margin:0 auto}}
+</style>
+<section class="band about" id="about">
+<div class="wrap ag">
+ <figure class="pframe rv"><img src="img/about.webp" alt="Orasta working on her laptop" loading="lazy"><figcaption>Orasta · C# developer</figcaption></figure>
+ <div class="rv">
+  <p class="eye ln">About me</p>
+  <h2>I'm Orasta, a software developer who came to code through a chemistry classroom and an accounting office, and kept the <em>precision</em> from both.</h2>
+  <p class="lede">I build web applications with C#, ASP.NET Core and Blazor on top of SQL Server, and use Python for scripts, automation and data work. Since November 2022 I've been on the development team at Silk Road Professionals. Outside work I help grow the tech community in Khujand as a Google Developer Groups organizer.</p>
+  <dl class="facts"><div><dt>B.Sc.</dt><dd>Khujand State University</dd></div><div><dt>C# · .NET</dt><dd>Main stack</dd></div><div><dt>Khujand</dt><dd>Tajikistan</dd></div><div><dt>Open</dt><dd>To projects and collaboration</dd></div></dl>
+ </div>
+</div>
+</section>
+
+<style>
+.mom{background:linear-gradient(180deg,#090e20 0%,#0c1430 100%);overflow:hidden}
+.whead{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.now{font:500 11px var(--mono);letter-spacing:.3em;text-transform:uppercase;color:var(--mute);margin:0}
+.cnt{font:400 30px var(--serif);margin:0;color:var(--mute);white-space:nowrap;flex:none}
+.cnt b{font-weight:400;color:var(--txt)}
+.stage{position:relative;height:clamp(200px,30vw,420px);margin:clamp(36px,5vw,64px) 0 clamp(80px,9vw,120px);perspective:1400px;touch-action:pan-y;outline:none}
+.stage::after{content:"";position:absolute;left:8%;right:8%;bottom:-90px;height:160px;background:radial-gradient(50% 50% at 50% 50%,rgba(143,184,255,.16),transparent 70%);pointer-events:none}
+.slide{position:absolute;left:50%;top:0;width:clamp(260px,46vw,640px);border-radius:12px;transform:translateX(-50%);transition:transform .9s cubic-bezier(.2,.7,.2,1),opacity .9s;cursor:pointer;-webkit-box-reflect:below 6px linear-gradient(transparent 64%,rgba(255,255,255,.16))}
+.shot{aspect-ratio:16/10;border-radius:12px;overflow:hidden;background:#111a39;box-shadow:0 30px 60px -26px #000}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:var(--op,50% 50%);-webkit-user-drag:none;user-select:none}
+.slide::after{content:"";position:absolute;inset:0;border-radius:12px;background:#0a1024;opacity:.55;transition:opacity .9s;pointer-events:none}
+.slide.on::after{opacity:0}
+.wfoot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:24px 40px;align-items:end}
+.wfoot h3{font-size:clamp(40px,4.8vw,66px);margin-top:14px}
+.wfoot #wd{color:#aab3cc;max-width:44ch;margin:0}
+.wbtns{display:flex;gap:10px}
+@media(max-width:760px){.wfoot{grid-template-columns:1fr}.now{display:none}}
+</style>
+<section class="band mom" id="moments">
+<div class="wrap whead rv"><p class="eye">Moments</p><p class="now">Now screening</p><p class="cnt"><b id="wn">01</b> / 07</p></div>
+<div class="stage" id="stage" tabindex="0" aria-roledescription="carousel" aria-label="Moments, use arrow keys">
+ <div class="slide" data-i="0"><div class="shot" style="--op:50% 28%"><img src="img/techwomen.webp" alt="TechWomen 2025 finalists at American Spaces in Tajikistan" loading="lazy" draggable="false"></div></div>
+ <div class="slide" data-i="1"><div class="shot" style="--op:62% 50%"><img src="img/devfest.webp" alt="Orasta on stage at DevFest 2025" loading="lazy" draggable="false"></div></div>
+ <div class="slide" data-i="2"><div class="shot" style="--op:55% 40%"><img src="img/dotnetconf.webp" alt="Orasta at .NET Conf Khujand" loading="lazy" draggable="false"></div></div>
+ <div class="slide" data-i="3"><div class="shot" style="--op:62% 30%"><img src="img/gdg.webp" alt="Orasta next to the GDG Khujand banner" loading="lazy" draggable="false"></div></div>
+ <div class="slide" data-i="4"><div class="shot" style="--op:30% 45%"><img src="img/techmakers.webp" alt="Orasta at her computer during Google Techmakers" loading="lazy" draggable="false"></div></div>
+ <div class="slide" data-i="5"><div class="shot" style="--op:35% 50%"><img src="img/dev.webp" alt="Orasta writing code at two monitors" loading="lazy" draggable="false"></div></div>
+ <div class="slide" data-i="6"><div class="shot" style="--op:50% 50%"><img src="img/classroom.webp" alt="Orasta teaching a chemistry class" loading="lazy" draggable="false"></div></div>
+</div>
+<div class="wrap wfoot">
+ <div id="wbox"><p class="eye" id="wk">Mentorship &amp; exchange · 2025</p><h3 id="wt">TechWomen finalist</h3></div>
+ <p id="wd">Selected as a finalist for TechWomen, the program that empowers women in STEM through mentorship and exchange.</p>
+ <div class="wbtns"><button class="cbtn" id="wprev" aria-label="Previous moment">←</button><button class="cbtn" id="wnext" aria-label="Next moment">→</button></div>
+</div>
+</section>
+
+<style>
+.proj{background:radial-gradient(60% 60% at 82% 42%,#162457 0%,transparent 70%),#0b1229}
+.phead{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.pnote{margin:10px 0 0;font-size:14px;color:var(--mute)}
+.pviews{display:grid;margin-top:clamp(30px,4vw,54px)}
+.pv{grid-area:1/1;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(30px,5vw,72px);align-items:center;opacity:0;visibility:hidden;transform:translateY(18px);transition:opacity .6s,transform .6s,visibility .6s}
+.pv.on{opacity:1;visibility:visible;transform:none}
+.tag{font:500 11px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--sky2);margin:0}
+.pv h3{font-size:clamp(48px,5.8vw,82px);margin:14px 0 12px}
+.tl{font:italic 400 clamp(21px,1.9vw,27px)/1.3 var(--serif);color:var(--sky2);margin:0 0 30px}
+.lbl{font:500 11px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--mute);margin:0 0 8px}
+.res{color:#d3d9ea;max-width:46ch;margin:0}
+.dots{display:flex;gap:6px;margin:28px 0 14px}.dots i{width:22px;height:6px;border-radius:9px;background:var(--sky2)}.dots i+i{opacity:.5}
+.stk{font:500 11px/1.8 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#9aa4c0;margin:0 0 28px}
+.ptabs{display:flex;flex-wrap:wrap;gap:4px 32px;margin-top:clamp(40px,5vw,64px);border-top:1px solid var(--line);padding-top:14px}
+.ptabs button{background:none;border:0;color:var(--mute);font:500 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;cursor:pointer;padding:12px 0;min-height:44px}
+.ptabs button[aria-selected=true]{color:#fff}
+.pdemo{background:#f2efe8;color:#141b33;border-radius:18px;padding:18px;box-shadow:0 40px 80px -40px rgba(0,0,0,.8)}
+.hbar{display:flex;gap:6px;align-items:center;font:500 11px var(--mono);color:#7a8199;margin-bottom:14px}
+.hbar i{width:9px;height:9px;border-radius:50%;background:#d6d1c4}
+.hbar span{margin-left:auto}
+.rbtn{min-height:44px;padding:0 18px;border-radius:99px;border:0;background:var(--sky);color:#fff;font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;cursor:pointer;white-space:nowrap}
+.rbtn:hover{background:#2f66d0}
+.rcols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.rt{font:500 10px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#7a8199;margin:0 0 8px}
+.rcols ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.rcols li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 8px;align-items:baseline;padding:7px 10px;border-radius:9px;background:#fff;border:1px solid #e3ded2;font:500 12px var(--mono);transition:background .4s,border-color .4s}
+.rcols li b{font-weight:500;white-space:nowrap}
+.rcols li small{grid-column:1/-1;font:400 12px var(--sans);color:#6b7390;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rcols li em{grid-column:1/-1;font:500 10px var(--mono);font-style:normal;letter-spacing:.04em;display:none;margin-top:2px}
+.rcols li.ok{background:#e4f3e8;border-color:#a9d8b6}
+.rcols li.warn{background:#fdf0d4;border-color:#efcf86}
+.rcols li.ok em,.rcols li.warn em{display:block}
+.rcols li.ok em{color:#1f6b3d}.rcols li.warn em{color:#8a5a00}
+.rbar{display:flex;align-items:center;gap:12px 16px;flex-wrap:wrap;margin-top:14px;background:#141b33;color:#e8ecf6;border-radius:12px;padding:12px 14px}
+.rbar p{margin:0;font-size:13px;color:#c4cbe0;flex:1 1 180px}
+.rbar p b{color:#fff;font-weight:500}
+.qtabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.qtabs button{min-height:40px;padding:0 14px;border-radius:99px;border:1px solid #d6d1c4;background:transparent;font:500 11px var(--mono);letter-spacing:.04em;color:#141b33;cursor:pointer}
+.qtabs button.on{background:#141b33;color:#fff;border-color:#141b33}
+.qcode{margin:0;background:#141b33;color:#c9d3ef;border-radius:12px;padding:14px 16px;font:13px/1.65 var(--mono);overflow-x:auto;white-space:pre}
+.qcode .k{color:#8fb8ff}.qcode .s{color:#e8d9a8}.qcode .fn{color:#f6b4a9}
+.qres{overflow-x:auto;margin-top:12px}
+.qres table{width:100%;border-collapse:collapse;font-size:13px}
+.qres th{font:500 10px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#7a8199;text-align:left;padding:6px 8px;border-bottom:1px solid #d6d1c4;white-space:nowrap}
+.qres td{padding:8px;border-bottom:1px solid #e6e1d6;white-space:nowrap}
+.qres .r{text-align:right;font-variant-numeric:tabular-nums}
+.qmeta{margin:10px 0 0;font:500 10px var(--mono);color:#7a8199;letter-spacing:.08em}
+.term{background:#0f1530;color:#c9d3ef;border:1px solid var(--line)}
+.term .hbar i{background:#2a3560}
+.tout{margin:0;min-height:250px;font:13px/1.75 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+.tout span{display:block}
+.tout .p{color:#8fb8ff}.tout .ok{color:#8fd8a8}.tout .dim{color:#7d88a8}
+.tout span.hide{display:none}
+.term .rbtn{margin-top:14px}
+@media(max-width:860px){.pv{grid-template-columns:1fr}}
+</style>
+<section class="band proj" id="work">
+<div class="wrap">
+ <div class="phead rv"><div><p class="eye">What I build</p><p class="pnote">Interactive demos of the kind of work I do, with sample data.</p></div><p class="cnt"><b id="pn">01</b> / 03</p></div>
+ <div class="pviews">
+  <article class="pv on" id="pv0" role="tabpanel" aria-labelledby="pt0">
+   <div><p class="tag">C# · ASP.NET Core · Blazor</p><h3>Finance apps</h3><p class="tl">Where four years of accounting meets C#.</p><p class="lbl">What it does</p><p class="res">Software that matches invoices to payments, flags what doesn't balance and turns month-end into one button. Built the way an accountant would want it.</p><div class="dots"><i></i><i></i><i></i></div><p class="stk">C# · .NET · ASP.NET Core · Blazor · SQL Server</p><a class="pill" href="https://github.com/mirora95" target="_blank" rel="noopener"><i>↗</i>My GitHub</a></div>
+   <div class="pdemo"><div class="hbar"><i></i><i></i><i></i><span>reconcile / november · TJS</span></div>
+    <div class="rcols">
+     <div><p class="rt">Invoices</p><ul id="inv">
+      <li data-s="ok" data-e="Paid 03 Nov"><span>INV-1041</span><b>1 250.00</b><small>Tojik Textiles</small><em></em></li>
+      <li data-s="ok" data-e="Paid 07 Nov"><span>INV-1042</span><b>3 480.00</b><small>Sugd Agro</small><em></em></li>
+      <li data-s="warn" data-e="Short by 140.00"><span>INV-1043</span><b>920.00</b><small>Pamir Foods</small><em></em></li>
+      <li data-s="ok" data-e="Paid 14 Nov"><span>INV-1044</span><b>2 100.00</b><small>Khujand Print</small><em></em></li>
+      <li data-s="ok" data-e="Paid 18 Nov"><span>INV-1045</span><b>4 600.00</b><small>Navruz Hotel</small><em></em></li>
+      <li data-s="warn" data-e="No payment yet"><span>INV-1046</span><b>1 760.00</b><small>Somon Logistics</small><em></em></li>
+     </ul></div>
+     <div><p class="rt">Bank payments</p><ul id="bank">
+      <li data-s="ok" data-e="→ INV-1041"><span>03 Nov</span><b>1 250.00</b><small>Tojik Textiles</small><em></em></li>
+      <li data-s="ok" data-e="→ INV-1042"><span>07 Nov</span><b>3 480.00</b><small>Sugd Agro</small><em></em></li>
+      <li data-s="warn" data-e="Partial, INV-1043"><span>11 Nov</span><b>780.00</b><small>Pamir Foods</small><em></em></li>
+      <li data-s="ok" data-e="→ INV-1044"><span>14 Nov</span><b>2 100.00</b><small>Khujand Print</small><em></em></li>
+      <li data-s="ok" data-e="→ INV-1045"><span>18 Nov</span><b>4 600.00</b><small>Navruz Hotel</small><em></em></li>
+      <li data-s="warn" data-e="No matching invoice"><span>22 Nov</span><b>315.00</b><small>Unknown sender</small><em></em></li>
+     </ul></div>
+    </div>
+    <div class="rbar"><button class="rbtn" id="recbtn">Run reconciliation</button><p id="recout" aria-live="polite">6 invoices and 6 payments waiting to be matched.</p></div>
+   </div>
+  </article>
+  <article class="pv" id="pv1" role="tabpanel" aria-labelledby="pt1">
+   <div><p class="tag">SQL Server · T-SQL</p><h3>Data you can trust</h3><p class="tl">Clean queries over messy records.</p><p class="lbl">What it does</p><p class="res">Table design and T-SQL for reporting: the joins, totals and checks that let a business believe its numbers. Pick a query on the right.</p><div class="dots"><i></i><i></i><i></i></div><p class="stk">SQL Server · T-SQL · ASP.NET Core · Visual Studio</p><a class="pill" href="https://github.com/mirora95" target="_blank" rel="noopener"><i>↗</i>My GitHub</a></div>
+   <div class="pdemo"><div class="qtabs" id="qtabs"><button class="on" data-q="0">Monthly revenue</button><button data-q="1">Overdue invoices</button><button data-q="2">Top clients</button></div>
+    <pre class="qcode" id="qcode"></pre>
+    <div class="qres"><table id="qtab"></table></div>
+    <p class="qmeta" id="qmeta"></p>
+   </div>
+  </article>
+  <article class="pv" id="pv2" role="tabpanel" aria-labelledby="pt2">
+   <div><p class="tag">Python</p><h3>Automation</h3><p class="tl">Let the script do the boring part.</p><p class="lbl">What it does</p><p class="res">Scripts that collect exports, clean the data and send the report, so people spend their time on decisions instead of copy and paste.</p><div class="dots"><i></i><i></i><i></i></div><p class="stk">Python · scripting · data processing · Git</p><a class="pill" href="https://github.com/mirora95" target="_blank" rel="noopener"><i>↗</i>My GitHub</a></div>
+   <div class="pdemo term"><div class="hbar"><i></i><i></i><i></i><span>terminal · monthly_report.py</span></div>
+<pre class="tout" id="tout"><span class="p">$ python monthly_report.py --month 2026-11</span><span>Reading 3 exports from ./data</span><span class="dim">  bank_nov.csv         412 rows</span><span class="dim">  invoices_nov.xlsx    386 rows</span><span class="dim">  payroll_nov.csv       58 rows</span><span>Cleaning: 12 duplicates removed, 4 dates fixed</span><span>Checking totals: debit − credit = 0.00 <b class="ok">✓</b></span><span>Saved reports/2026-11_summary.xlsx</span><span class="ok">Sent to the finance team ✓  done in 2.4 s</span></pre>
+    <button class="rbtn" id="trun">Run again</button>
+   </div>
+  </article>
+ </div>
+ <div class="ptabs" role="tablist" aria-label="What I build"><button role="tab" id="pt0" aria-selected="true" aria-controls="pv0">01 Finance apps</button><button role="tab" id="pt1" aria-selected="false" aria-controls="pv1">02 SQL Server</button><button role="tab" id="pt2" aria-selected="false" aria-controls="pv2">03 Python automation</button></div>
+</div>
+</section>
+
+<style>
+.skills{background:linear-gradient(180deg,#f5f3ee,#e9edf5);color:var(--ink)}
+.skills .eye{color:#58607a}
+.shead{display:flex;justify-content:space-between;align-items:flex-end;gap:24px 40px;flex-wrap:wrap;margin-top:28px}
+.skills h2{font-size:clamp(46px,6.4vw,92px)}
+.skills h2 em{color:#3463c9}
+.legend{display:grid;grid-template-columns:repeat(2,auto);gap:0 22px;align-items:center}
+.legend button{display:flex;align-items:center;gap:9px;background:none;border:0;font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#3b4360;cursor:pointer;min-height:40px;padding:0;text-align:left}
+.legend button.on{color:#000;text-decoration:underline;text-underline-offset:4px}
+.legend i{width:12px;height:12px;border-radius:50%;flex:none}
+.d1{background:#141b33}.d2{background:#9dbff3}.d3{background:#4b67a8}.d4{border:1px solid #141b33}
+.legend p{grid-column:1/-1;margin:6px 0 0;font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#868ca0;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.legend #shake{color:#3463c9}
+.pit{position:relative;height:clamp(390px,46vw,560px);margin-top:26px;border-bottom:1px solid rgba(20,27,51,.18);display:flex;flex-wrap:wrap;gap:8px;align-content:flex-end;justify-content:center;padding-bottom:10px;-webkit-user-select:none;user-select:none}
+.pit.ph{overflow:hidden;padding:0}
+.b{--r:40;width:calc(var(--r)*1.7px);height:calc(var(--r)*1.7px);border-radius:50%;display:grid;place-items:center;text-align:center;font:500 13px/1.1 var(--sans);padding:6px;cursor:grab;touch-action:none;transition:opacity .35s}
+.pit.ph .b{position:absolute;left:0;top:0;will-change:transform}
+.b.lang{background:radial-gradient(circle at 34% 28%,#2f3a6b,#121933 70%);color:#fff}
+.b.front{background:radial-gradient(circle at 34% 28%,#d3e3fb,#8db4ef 75%);color:#14204a}
+.b.back{background:radial-gradient(circle at 34% 28%,#6e88c8,#3a5493 75%);color:#fff}
+.b.core{background:rgba(255,255,255,.5);color:#2a3354;border:1px solid rgba(20,27,51,.35)}
+.b.dim{opacity:.16}
+.b.g{cursor:grabbing}
+</style>
+<section class="band skills" id="skills">
+<div class="wrap">
+ <p class="eye ln">Skills</p>
+ <div class="shead"><h2>The stack, <em>in your hands</em></h2>
+  <div class="legend"><button data-c="lang"><i class="d1"></i>Languages</button><button data-c="front"><i class="d2"></i>.NET &amp; web</button><button data-c="back"><i class="d3"></i>Data &amp; tools</button><button data-c="core"><i class="d4"></i>Beyond code</button><p>Grab a bubble and throw it <button id="shake">Shake ↻</button></p></div>
+ </div>
+ <div class="pit" id="pit">
+  <span class="b lang" style="--r:56">C#</span><span class="b front" style="--r:52">.NET</span><span class="b back" style="--r:50">SQL Server</span><span class="b lang" style="--r:50">Python</span><span class="b front" style="--r:50">ASP.NET Core</span><span class="b core" style="--r:44">Accounting</span><span class="b front" style="--r:46">Blazor</span><span class="b lang" style="--r:40">T-SQL</span><span class="b back" style="--r:40">Git</span><span class="b core" style="--r:48">Financial statements</span><span class="b lang" style="--r:38">HTML</span><span class="b back" style="--r:46">Visual Studio</span><span class="b core" style="--r:40">Auditing</span><span class="b lang" style="--r:38">CSS</span><span class="b front" style="--r:44">Responsive design</span><span class="b back" style="--r:44">Automation</span><span class="b core" style="--r:42">Chemistry</span><span class="b front" style="--r:40">UX/UI</span><span class="b back" style="--r:46">Data analysis</span><span class="b core" style="--r:46">Curriculum design</span><span class="b back" style="--r:40">Scripting</span><span class="b core" style="--r:40">Mentorship</span><span class="b core" style="--r:48">Community building</span><span class="b core" style="--r:44">Event organizing</span><span class="b core" style="--r:44">Knowledge sharing</span>
+ </div>
+</div>
+</section>
+
+<style>
+.jour{background:linear-gradient(160deg,#eaf1fb 0%,#d0def4 60%,#b9cdee 100%);color:var(--ink)}
+.jg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,5vw,80px);align-items:center}
+.dial{position:relative;max-width:520px;width:100%;margin:0 auto;aspect-ratio:1;touch-action:none;cursor:grab;outline:none}
+.dial:focus-visible{outline:2px solid var(--sky);outline-offset:6px;border-radius:50%}
+.dial svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.trk{fill:none;stroke:rgba(15,23,48,.14);stroke-width:2}
+.prg{fill:none;stroke:#fbf6e8;stroke-width:12;stroke-linecap:round;transition:stroke-dashoffset .7s cubic-bezier(.2,.7,.2,1)}
+.tk{stroke:rgba(15,23,48,.3);stroke-width:1.2}
+.mj{stroke:#0f1730;stroke-width:2}
+.yl{font:500 14px var(--mono);fill:#5a6380;text-anchor:middle;dominant-baseline:middle;cursor:pointer}
+.yl.on{fill:#0f1730;font-weight:600}
+.yd{fill:#fff;stroke:#0f1730;stroke-width:1.5;cursor:pointer}
+.yd.pa{fill:#0f1730}
+#kn{transform-origin:220px 220px;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.ndl{stroke:#0f1730;stroke-width:3;stroke-linecap:round}
+.knb{fill:#0f1730;stroke:#fbf6e8;stroke-width:3}
+.dc{position:absolute;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none}
+.dc b{font:400 clamp(64px,8vw,112px)/1 var(--serif);font-variant-numeric:tabular-nums}
+.dc span{font:500 11px var(--mono);letter-spacing:.2em;color:#58607a;margin-top:8px}
+.jour .eye{color:#4a5675}
+.jour h2{font-size:clamp(40px,4.6vw,64px);margin:22px 0 30px}
+.jour h2 em{color:#a87b1f}
+.jitem{min-height:220px}
+.jd{font:500 11px var(--mono);letter-spacing:.18em;color:#58607a;margin:0;text-transform:uppercase}
+.jitem h3{font-size:clamp(28px,2.8vw,38px);margin:10px 0 6px}
+.jo{font-size:14px;color:#3a4566;margin:0 0 12px;font-weight:500}
+.jx{color:#45506f;max-width:48ch;margin:0}
+.jnav{display:flex;gap:10px;margin-top:22px}
+.jour .cbtn{border-color:rgba(20,27,51,.25)}
+@media(max-width:820px){.jg{grid-template-columns:1fr}.dial{max-width:380px}.jitem{min-height:0}}
+</style>
+<section class="band jour" id="journey">
+<div class="wrap jg">
+ <div class="dial rv" id="dial" tabindex="0" role="slider" aria-label="Year" aria-valuemin="2012" aria-valuemax="2025" aria-valuenow="2025"><svg viewBox="0 0 440 440" id="dsvg" aria-hidden="true"></svg><div class="dc"><b id="dy">2025</b><span id="dk">06 / 06</span></div></div>
+ <div class="rv">
+  <p class="eye ln">Journey</p><h2>Education and <em>experience</em></h2>
+  <div class="jitem" id="ji" aria-live="polite"><p class="jd" id="jd">2025</p><h3 id="jt">TechWomen finalist</h3><p class="jo" id="jo">Mentorship and exchange program</p><p class="jx" id="jx">Selected as a finalist for TechWomen, which empowers women in STEM through mentorship and professional exchange.</p></div>
+  <div class="jnav"><button class="cbtn" id="jp" aria-label="Previous year">←</button><button class="cbtn" id="jn" aria-label="Next year">→</button></div>
+ </div>
+</div>
+</section>
+
+<style>
+.nums{background:radial-gradient(56% 70% at 18% 70%,#16224b,transparent 72%),var(--night)}
+.ng{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(30px,6vw,96px);align-items:end}
+.nk{font:500 11px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--mute);margin:44px 0 0}
+.bign{position:relative;font:400 clamp(170px,22vw,300px)/.85 var(--serif);margin-top:14px;color:#f1f3f9;font-variant-numeric:tabular-nums}
+.bign::before,.bign::after{content:attr(data-g);position:absolute;left:0;top:0;opacity:.16;transform:translate(.05em,.035em)}
+.bign::after{opacity:.07;transform:translate(.1em,.07em)}
+.nlbl{font:400 clamp(26px,2.6vw,36px) var(--serif);margin:14px 0 0}
+.nline{height:1px;background:linear-gradient(90deg,var(--txt),transparent);margin-top:22px}
+.nums h2{font-size:clamp(38px,4.4vw,60px);margin-bottom:28px}
+.nums h2 em{color:var(--gold)}
+.certs{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.certs li{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:0 14px;align-items:baseline;padding:20px 6px;border-bottom:1px solid var(--line);transition:opacity .5s,background .3s,padding .3s}
+.js .certs li{opacity:.32}
+.js .certs li.lit{opacity:1}
+.certs li:hover{background:rgba(255,255,255,.04);padding-left:14px}
+.certs span{font:500 11px var(--mono);color:var(--mute)}
+.certs b{font-weight:500;font-size:17px}
+.certs em{font:500 11px var(--mono);letter-spacing:.08em;color:var(--mute);white-space:nowrap;font-style:normal}
+.certs p{grid-column:2/4;margin:6px 0 0;font-size:14px;color:#aab3cc;max-width:52ch}
+@media(max-width:820px){.ng{grid-template-columns:1fr}.nk{margin-top:24px}}
+</style>
+<section class="band nums" id="community">
+<div class="wrap ng">
+ <div class="rv"><p class="eye">Community</p><p class="nk"><span id="ck">03</span> / 03 · Highlights</p><div class="bign" id="bign" data-g="3">3</div><p class="nlbl">community highlights</p><div class="nline"></div></div>
+ <div class="rv"><h2>Outside of work, <em>in the community</em></h2>
+  <ol class="certs" id="certs">
+   <li class="lit"><span>01</span><b>TechWomen 2025 Finalist</b><em>2025</em><p>Selected for the program that empowers women in STEM through mentorship and exchange.</p></li>
+   <li class="lit"><span>02</span><b>Google Techmakers</b><em>2024</em><p>Built technical skills and connected with other women in technology.</p></li>
+   <li class="lit"><span>03</span><b>GDG Khujand organizer</b><em>Ongoing</em><p>Events, workshops and knowledge sharing for the local developer community.</p></li>
+  </ol>
+ </div>
+</div>
+</section>
+
+<style>
+.contact{background:radial-gradient(60% 46% at 50% 100%,#1d3373 0%,transparent 72%),linear-gradient(180deg,#0a1024,#0c1534);text-align:center;padding-bottom:0}
+.cc{display:flex;flex-direction:column;align-items:center}
+.contact h2{font-size:clamp(46px,7.6vw,112px);line-height:.98;margin:28px 0 44px;text-wrap:balance}
+.contact h2 em{color:var(--sky2)}
+.mail{display:inline-flex;align-items:center;gap:14px;min-height:62px;padding:8px 10px 8px 8px;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--txt);font:400 clamp(15px,1.7vw,19px) var(--sans);cursor:pointer;transition:background .3s;max-width:100%;text-align:left}
+.mail:hover{background:rgba(255,255,255,.1)}
+.mail i{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--sky);color:#fff;font-style:normal;flex:none}
+.mail span{overflow-wrap:anywhere}
+.mail small{font:500 10px var(--mono);letter-spacing:.14em;text-transform:uppercase;background:rgba(255,255,255,.08);padding:8px 12px;border-radius:99px;color:#c4cbe0;flex:none}
+.tel{margin:18px 0 0;font:400 17px var(--sans);color:#c4cbe0}
+.tel a{white-space:nowrap;color:var(--txt);border-bottom:1px solid var(--line)}
+.soc{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 30px;margin-top:18px;font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#c4cbe0}
+.soc a{padding:12px 0}.soc a:hover{color:#fff}
+.contact .sig{font-size:clamp(84px,12vw,170px);color:rgba(232,236,246,.88);margin:34px 0 0}
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px 24px;padding-top:28px;padding-bottom:28px;font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);border-top:1px solid var(--line);margin-top:48px}
+.foot b{font-weight:500;color:var(--txt)}
+.foot a{color:var(--txt)}
+</style>
+<section class="band contact" id="contact">
+<div class="wrap cc rv">
+ <p class="eye">Contact</p>
+ <h2>Have a project in mind?<br>Let's build it <em>properly.</em></h2>
+ <button class="mail" id="mail" aria-label="Copy email address"><i>→</i><span id="addr">mirdadoeva.o@gmail.com</span><small id="mst">Copy</small></button>
+ <p class="tel">or call <a href="tel:+992786099990">+992 786 099 990</a></p>
+ <div class="soc"><a href="https://github.com/mirora95" target="_blank" rel="noopener">GitHub ↗</a><a href="https://www.linkedin.com/in/orasta-mirdadoeva-6072b520b/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://t.me/mirdadoeva" target="_blank" rel="noopener">Telegram ↗</a><a href="https://www.instagram.com/mirdadoeva.o/" target="_blank" rel="noopener">Instagram ↗</a><a href="mailto:mirdadoeva.o@gmail.com">Email ↗</a></div>
+ <span class="sig">Orasta</span>
+</div>
+<footer class="wrap foot"><span>© 2026 Orasta Mirdadoeva</span><span>Khujand · <b id="clock">10:55</b></span><a href="#top">Back to top ↑</a></footer>
+</section>
+
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* nav */
+const nav=$('#nav'),links=$('#links'),mbtn=$('#mbtn');
+const onScroll=()=>nav.classList.toggle('s',scrollY>30);
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+mbtn.addEventListener('click',()=>{const o=links.classList.toggle('o');mbtn.setAttribute('aria-expanded',o)});
+$$('a',links).forEach(a=>a.addEventListener('click',()=>{links.classList.remove('o');mbtn.setAttribute('aria-expanded','false')}));
+const navIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$$('a',links).forEach(a=>a.classList.toggle('act',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+$$('section[id]').forEach(s=>navIO.observe(s));
+
+/* hero parallax */
+const hero=$('#top'),scene=$('#scene');
+if(!RM)hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();scene.style.setProperty('--mx',((e.clientX-r.left)/r.width-.5)*2);scene.style.setProperty('--my',((e.clientY-r.top)/r.height-.5)*2)});
+
+/* count-up */
+const countUp=el=>{const t=el.dataset.n,n=parseFloat(t),dec=(t.split('.')[1]||'').length,pre=el.dataset.p||'',suf=el.dataset.s||'';let st=0;const f=ts=>{st=st||ts;const k=Math.min(1,(ts-st)/1500),e=1-Math.pow(1-k,3);el.textContent=pre+(n*e).toFixed(dec)+suf;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+const cIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){countUp(e.target);cIO.unobserve(e.target)}}),{threshold:.6});
+if(!RM)$$('[data-n]').forEach(el=>cIO.observe(el));
+
+/* moments carousel */
+const WD=[
+ ['Mentorship & exchange · 2025','TechWomen finalist','Selected as a finalist for TechWomen, the program that empowers women in STEM through mentorship and exchange.'],
+ ['Google Developer Groups · 2025','On stage at DevFest','DevFest 2025 with the GDG community, in a session on building scalable AI apps with Google Cloud Run and the Gemini API.'],
+ ['.NET Community Tajikistan','.NET Conf Khujand','With the local .NET community, around the stack I work in every day.'],
+ ['Community','GDG Khujand organizer','Helping build the local tech community through events, workshops and knowledge sharing.'],
+ ['Google Developers · 2024','Google Techmakers','Building technical skills and connecting with other women in technology.'],
+ ['Silk Road Professionals · since 2022','Software developer','Designing, building and maintaining software with C#, Python, ASP.NET and SQL Server.'],
+ ['Gymnasium #1 · 2017–2019','Chemistry teacher','Where it started: teaching chemistry to five grades, from 6th to 11th, and writing the curriculum.']];
+const slides=$$('.slide'),stage=$('#stage'),wbox=$('#wbox'),wd=$('#wd');let wi=0,held=0;
+const hold=()=>{held=Date.now()};
+const wPos=()=>{const n=slides.length;slides.forEach((s,i)=>{let d=i-wi;if(d>n/2)d-=n;if(d<-n/2)d+=n;const a=Math.abs(d);s.style.transform=`translateX(calc(-50% + ${d*60}%)) translateZ(${-a*240}px) rotateY(${-d*26}deg)`;s.style.opacity=a>2?0:1-a*.15;s.style.zIndex=10-a;s.style.pointerEvents=a>2?'none':'';s.classList.toggle('on',d===0);s.setAttribute('aria-hidden',d!==0)})};
+const wGo=i=>{wi=(i+slides.length)%slides.length;wPos();$('#wn').textContent=String(wi+1).padStart(2,'0');const[k,t,d]=WD[wi];$('#wk').textContent=k;$('#wt').textContent=t;wd.textContent=d;[wbox,wd].forEach(el=>{el.classList.remove('fade');void el.offsetWidth;el.classList.add('fade')})};
+wPos();
+$('#wprev').addEventListener('click',()=>{wGo(wi-1);hold()});
+$('#wnext').addEventListener('click',()=>{wGo(wi+1);hold()});
+stage.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){wGo(wi-1);hold()}if(e.key==='ArrowRight'){wGo(wi+1);hold()}});
+let sx=null;
+stage.addEventListener('pointerdown',e=>{sx=e.clientX});
+stage.addEventListener('pointerup',e=>{if(sx===null)return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)>40)wGo(wi+(dx<0?1:-1));else{const s=e.target.closest('.slide');if(s&&+s.dataset.i!==wi)wGo(+s.dataset.i)}hold()});
+if(!RM)setInterval(()=>{if(Date.now()-held>7000&&!stage.matches(':hover'))wGo(wi+1)},4500);
+
+/* what I build: tabs */
+const pvs=$$('.pv'),tabs=$$('.ptabs button');
+const pGo=i=>{pvs.forEach((v,j)=>v.classList.toggle('on',j===i));tabs.forEach((t,j)=>t.setAttribute('aria-selected',j===i));$('#pn').textContent='0'+(i+1)};
+tabs.forEach((t,i)=>t.addEventListener('click',()=>pGo(i)));
+
+/* reconciliation demo */
+const recbtn=$('#recbtn'),recout=$('#recout'),rows=[...$$('#inv li'),...$$('#bank li')];
+let recDone=false,recT=[];
+recbtn.addEventListener('click',()=>{recT.forEach(clearTimeout);recT=[];
+ if(recDone){rows.forEach(li=>{li.classList.remove('ok','warn');$('em',li).textContent=''});recout.textContent='6 invoices and 6 payments waiting to be matched.';recbtn.textContent='Run reconciliation';recDone=false;return}
+ recDone=true;recbtn.textContent='Reset';recout.textContent='Matching…';
+ const inv=$$('#inv li'),bank=$$('#bank li');
+ inv.forEach((li,i)=>recT.push(setTimeout(()=>{[li,bank[i]].forEach(x=>{x.classList.add(x.dataset.s);$('em',x).textContent=x.dataset.e})},RM?0:180+i*220)));
+ recT.push(setTimeout(()=>{recout.innerHTML='<b>4 matched · 3 to review</b> · 1 585.00 TJS still unexplained'},RM?0:180+inv.length*220))});
+
+/* SQL demo */
+const Q=[
+ {sql:"SELECT FORMAT(i.IssuedOn, 'yyyy-MM') AS Month,\n       SUM(i.Amount) AS Revenue\nFROM   Invoices i\nWHERE  i.Status = 'Paid'\nGROUP  BY FORMAT(i.IssuedOn, 'yyyy-MM')\nORDER  BY Month DESC;",
+  head:['Month','Revenue, TJS'],num:[1],rows:[['2026-11','148 200.00'],['2026-10','139 450.00'],['2026-09','131 900.00']],ms:18},
+ {sql:"SELECT c.Name, i.Number, i.Amount,\n       DATEDIFF(day, i.DueOn, GETDATE()) AS DaysLate\nFROM   Invoices i\nJOIN   Clients c ON c.Id = i.ClientId\nWHERE  i.Status <> 'Paid' AND i.DueOn < GETDATE()\nORDER  BY DaysLate DESC;",
+  head:['Client','Invoice','Amount','Days late'],num:[2,3],rows:[['Somon Logistics','INV-1046','1 760.00','21'],['Pamir Foods','INV-1043','140.00','9']],ms:11},
+ {sql:"SELECT TOP (3) c.Name, SUM(i.Amount) AS Total\nFROM   Invoices i\nJOIN   Clients c ON c.Id = i.ClientId\nWHERE  YEAR(i.IssuedOn) = 2026\nGROUP  BY c.Name\nORDER  BY Total DESC;",
+  head:['Client','Total, TJS'],num:[1],rows:[['Navruz Hotel','52 300.00'],['Sugd Agro','41 870.00'],['Khujand Print','27 640.00']],ms:14}];
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const hlSql=s=>esc(s).replace(/'[^']*'/g,m=>`<span class="s">${m}</span>`).replace(/\b(SELECT|FROM|WHERE|GROUP|ORDER|BY|AS|JOIN|ON|AND|TOP|DESC)\b/g,'<span class="k">$1</span>').replace(/\b(FORMAT|SUM|DATEDIFF|GETDATE|YEAR)\b/g,'<span class="fn">$1</span>');
+const qGo=i=>{const q=Q[i];$('#qcode').innerHTML=hlSql(q.sql);
+ $('#qtab').innerHTML='<thead><tr>'+q.head.map((h,j)=>`<th class="${q.num.includes(j)?'r':''}">${esc(h)}</th>`).join('')+'</tr></thead><tbody>'+q.rows.map(r=>'<tr>'+r.map((c,j)=>`<td class="${q.num.includes(j)?'r':''}">${esc(c)}</td>`).join('')+'</tr>').join('')+'</tbody>';
+ $('#qmeta').textContent=`${q.rows.length} rows · ${q.ms} ms · sample data`;$$('#qtabs button').forEach((b,j)=>b.classList.toggle('on',j===i))};
+qGo(0);
+$$('#qtabs button').forEach(b=>b.addEventListener('click',()=>qGo(+b.dataset.q)));
+
+/* terminal demo */
+const tl=$$('#tout span'),trun=$('#trun');let tT=[];
+trun.addEventListener('click',()=>{tT.forEach(clearTimeout);tT=[];if(RM)return;tl.forEach((s,i)=>{if(i)s.classList.add('hide')});tl.forEach((s,i)=>{if(i)tT.push(setTimeout(()=>s.classList.remove('hide'),i*330))})});
+
+/* skills physics */
+const pit=$('#pit'),BS=$$('.b',pit).map(el=>({el,r0:parseFloat(el.style.getPropertyValue('--r'))||40,x:0,y:-300,ox:0,oy:-300,r:40,w:Math.max(...el.textContent.split(' ').map(s=>s.length))}));
+let PW=1,PH=1,run=false,started=false,grab=null,gx=0,gy=0;
+const size=()=>{PW=pit.clientWidth;PH=pit.clientHeight;const k=Math.max(.74,Math.min(1,PW/1100));BS.forEach(b=>{b.r=b.r0*k;b.el.style.width=b.el.style.height=(b.r*2)+'px';b.el.style.fontSize=Math.max(9.5,Math.min(b.r*.3,15,(b.r*2-12)/(b.w*.58)))+'px';if(started){b.x=Math.min(Math.max(b.x,b.r),PW-b.r);b.y=Math.min(b.y,PH-b.r);b.ox=b.x;b.oy=b.y}})};
+const draw=()=>{for(const b of BS)b.el.style.transform=`translate3d(${(b.x-b.r).toFixed(1)}px,${(b.y-b.r).toFixed(1)}px,0)`};
+const drop=()=>{started=true;BS.forEach(b=>{b.x=b.r+Math.random()*(PW-2*b.r);b.y=-b.r-Math.random()*PH*1.3;b.ox=b.x+(Math.random()-.5)*3;b.oy=b.y})};
+const step=()=>{const n=BS.length;
+ for(const b of BS){if(b===grab){b.ox+=(b.x-b.ox)*.35;b.oy+=(b.y-b.oy)*.35;continue}let vx=(b.x-b.ox)*.99,vy=(b.y-b.oy)*.99;const sp=Math.hypot(vx,vy);if(sp>34){vx*=34/sp;vy*=34/sp}b.ox=b.x;b.oy=b.y;b.x+=vx;b.y+=vy+.55}
+ for(let it=0;it<5;it++){
+  for(let i=0;i<n;i++){const a=BS[i];for(let j=i+1;j<n;j++){const c=BS[j],dx=c.x-a.x,dy=c.y-a.y,m=a.r+c.r,d2=dx*dx+dy*dy;if(d2<m*m&&d2>1e-6){const d=Math.sqrt(d2),o=(m-d)/d,wa=a===grab?0:c===grab?1:.5,wc=1-wa;a.x-=dx*o*wa;a.y-=dy*o*wa;c.x+=dx*o*wc;c.y+=dy*o*wc}}}
+  for(const b of BS){if(b.x<b.r){const v=b.x-b.ox;b.x=b.r;b.ox=b.x+v*.5}else if(b.x>PW-b.r){const v=b.x-b.ox;b.x=PW-b.r;b.ox=b.x+v*.5}if(b.y>PH-b.r){const v=b.y-b.oy;b.y=PH-b.r;b.oy=b.y+v*.3}}
+ }
+ for(const b of BS)if(b.y>=PH-b.r-.5)b.ox=b.x-(b.x-b.ox)*.9;
+ draw()};
+const loop=()=>{step();if(run)requestAnimationFrame(loop)};
+pit.classList.add('ph');size();draw();
+if(RM){drop();for(let i=0;i<700;i++)step()}
+const pitIO=new IntersectionObserver(([e])=>{if(e.isIntersecting){if(!started)drop();if(!run){run=true;requestAnimationFrame(loop)}}else run=false},{threshold:.2});
+pitIO.observe(pit);
+const pitRO=new ResizeObserver(()=>{size();draw()});pitRO.observe(pit);
+const ptr=e=>{const r=pit.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+pit.addEventListener('pointerdown',e=>{const el=e.target.closest('.b');if(!el)return;const b=BS.find(q=>q.el===el);if(!b)return;if(!started)drop();grab=b;el.classList.add('g');pit.setPointerCapture(e.pointerId);const[x,y]=ptr(e);gx=x-b.x;gy=y-b.y;e.preventDefault()});
+pit.addEventListener('pointermove',e=>{if(!grab)return;const[x,y]=ptr(e);grab.ox=grab.x;grab.oy=grab.y;grab.x=Math.min(Math.max(x-gx,grab.r),PW-grab.r);grab.y=Math.min(Math.max(y-gy,grab.r),PH-grab.r)});
+const rel=()=>{if(grab){grab.el.classList.remove('g');grab=null}};
+pit.addEventListener('pointerup',rel);pit.addEventListener('pointercancel',rel);
+let cat=null;
+$$('.legend button[data-c]').forEach(bt=>bt.addEventListener('click',()=>{cat=cat===bt.dataset.c?null:bt.dataset.c;$$('.legend button[data-c]').forEach(x=>x.classList.toggle('on',x.dataset.c===cat));BS.forEach(b=>b.el.classList.toggle('dim',!!cat&&!b.el.classList.contains(cat)))}));
+$('#shake').addEventListener('click',()=>{if(!started)drop();BS.forEach(b=>{b.oy=b.y+14+Math.random()*14;b.ox=b.x+(Math.random()-.5)*20});if(!run){run=true;requestAnimationFrame(loop)}});
+
+/* journey dial */
+const J=[[2012,'2012 – 2016','Bachelor of Science','Khujand State University','University years in the sciences, and the start of a habit of testing every idea before trusting it.'],
+ [2017,'2017 – 2019','Chemistry teacher','Gymnasium #1','Taught chemistry to grades 6, 8, 9, 10 and 11 and developed the curriculum, keeping lessons engaging and the classroom positive.'],
+ [2019,'2019 – 2023','Accountant','Silk Road Professionals','Managed financial records, prepared financial statements and carried out audits with precision and attention to detail.'],
+ [2022,'Nov 2022 – Present','Software developer','Silk Road Professionals','Design, build and maintain software with the development team, using C#, Python, ASP.NET and SQL Server.'],
+ [2024,'2024','Google Techmakers','Google Developers program',"Took part in Google's Techmakers program, building technical skills and connecting with other women in technology."],
+ [2025,'2025','TechWomen finalist','Mentorship and exchange program','Selected as a finalist for TechWomen, which empowers women in STEM through mentorship and professional exchange.']];
+const N=J.length,C=220,R=158,A0=135,SW=270,L=R*SW*Math.PI/180,dsvg=$('#dsvg'),dial=$('#dial');
+const ang=i=>A0+i*SW/(N-1),pt=(a,r)=>[(C+r*Math.cos(a*Math.PI/180)).toFixed(1),(C+r*Math.sin(a*Math.PI/180)).toFixed(1)];
+const arcD=(()=>{const[x0,y0]=pt(A0,R),[x1,y1]=pt(A0+SW,R);return `M${x0} ${y0}A${R} ${R} 0 1 1 ${x1} ${y1}`})();
+let sv=`<path d="${arcD}" class="trk"/><path d="${arcD}" class="prg" id="prg" stroke-dasharray="${L.toFixed(1)}" stroke-dashoffset="0"/>`;
+for(let a=A0;a<=A0+SW+.01;a+=SW/40){const[x0,y0]=pt(a,R+16),[x1,y1]=pt(a,R+22);sv+=`<line class="tk" x1="${x0}" y1="${y0}" x2="${x1}" y2="${y1}"/>`}
+J.forEach((j,i)=>{const a=ang(i),[x0,y0]=pt(a,R+14),[x1,y1]=pt(a,R+30),[lx,ly]=pt(a,R+48),[dx,dy]=pt(a,R);sv+=`<line class="mj" x1="${x0}" y1="${y0}" x2="${x1}" y2="${y1}"/><text class="yl" x="${lx}" y="${ly}">${j[0]}</text><circle class="yd" cx="${dx}" cy="${dy}" r="7"/>`});
+sv+=`<g id="kn"><line class="ndl" x1="${C+R-48}" y1="${C}" x2="${C+R}" y2="${C}"/><circle class="knb" cx="${C+R}" cy="${C}" r="11"/></g>`;
+dsvg.innerHTML=sv;
+let ji=N-1;
+const jGo=(i,quiet)=>{i=Math.max(0,Math.min(N-1,i));if(i===ji&&!quiet)return;ji=i;const[y,d,t,o,x]=J[i];
+ $('#prg').style.strokeDashoffset=(L*(1-i/(N-1))).toFixed(1);$('#kn').style.transform=`rotate(${ang(i)}deg)`;
+ $$('.yl',dsvg).forEach((e,k)=>e.classList.toggle('on',k===i));$$('.yd',dsvg).forEach((e,k)=>e.classList.toggle('pa',k<=i));
+ $('#dy').textContent=y;$('#dk').textContent=String(i+1).padStart(2,'0')+' / '+String(N).padStart(2,'0');dial.setAttribute('aria-valuenow',y);
+ $('#jd').textContent=d;$('#jt').textContent=t;$('#jo').textContent=o;$('#jx').textContent=x;const box=$('#ji');box.classList.remove('fade');void box.offsetWidth;box.classList.add('fade')};
+jGo(N-1,true);
+$('#jp').addEventListener('click',()=>jGo(ji-1));$('#jn').addEventListener('click',()=>jGo(ji+1));
+dial.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowDown'){jGo(ji-1);e.preventDefault()}if(e.key==='ArrowRight'||e.key==='ArrowUp'){jGo(ji+1);e.preventDefault()}});
+const pick=e=>{const r=dsvg.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*440-C,y=(e.clientY-r.top)/r.height*440-C;let a=Math.atan2(y,x)*180/Math.PI;if(a<0)a+=360;if(a<105)a+=360;jGo(Math.round((a-A0)/(SW/(N-1))))};
+let dd=false;
+dial.addEventListener('pointerdown',e=>{dd=true;dial.setPointerCapture(e.pointerId);pick(e)});
+dial.addEventListener('pointermove',e=>{if(dd)pick(e)});
+dial.addEventListener('pointerup',()=>{dd=false});dial.addEventListener('pointercancel',()=>{dd=false});
+const dIO=new IntersectionObserver(([e])=>{if(e.isIntersecting){dIO.disconnect();if(RM)return;let k=0;jGo(0,true);const t=setInterval(()=>{k++;jGo(k,true);if(k>=N-1)clearInterval(t)},320)}},{threshold:.5});
+dIO.observe(dial);
+
+/* community */
+const lis=$$('#certs li'),bign=$('#bign'),ck=$('#ck');
+const setN=n=>{bign.textContent=n;bign.dataset.g=n;ck.textContent=String(n).padStart(2,'0')};
+lis.forEach((li,i)=>{li.addEventListener('mouseenter',()=>setN(i+1));li.addEventListener('mouseleave',()=>setN(lis.length))});
+const nIO=new IntersectionObserver(([e])=>{if(e.isIntersecting){nIO.disconnect();if(RM)return;lis.forEach(l=>l.classList.remove('lit'));let k=0;setN(0);const t=setInterval(()=>{lis[k].classList.add('lit');setN(k+1);k++;if(k>=lis.length)clearInterval(t)},380)}},{threshold:.4});
+nIO.observe($('#certs'));
+
+/* contact */
+const mst=$('#mst');
+$('#mail').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#addr').textContent);mst.textContent='Copied'}catch(err){const s=getSelection(),rg=document.createRange();rg.selectNodeContents($('#addr'));s.removeAllRanges();s.addRange(rg);mst.textContent='Selected'}setTimeout(()=>{mst.textContent='Copy'},2200)});
+const clk=$('#clock');const tick=()=>{try{clk.textContent=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Dushanbe'}).format(new Date())}catch(err){}};
+tick();setInterval(tick,15000);
+
+/* reveal on scroll */
+const rvIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rvIO.unobserve(e.target)}}),{threshold:.12});
+$$('.rv').forEach(el=>{if(el.getBoundingClientRect().top<innerHeight)el.classList.add('in');else rvIO.observe(el)});
+if(!RM)document.documentElement.classList.add('js');
+}
+</script>
+</body>
+</html>
