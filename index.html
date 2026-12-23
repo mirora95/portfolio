@@ -8,7 +8,10 @@
 <meta name="description" content="Orasta Mirdadoeva, software developer and C# specialist. C#, .NET, ASP.NET Core, Blazor, SQL Server and Python.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<link rel="preload" as="image" type="image/avif" imagesrcset="img/orasta-320.avif 320w, img/orasta-560.avif 560w, img/orasta-900.avif 900w" imagesizes="(max-width:600px) 20vh, 41vh" fetchpriority="high">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Mrs+Saint+Delafield&text=ACDEHOPSTUarst&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Mrs+Saint+Delafield&text=ACDEHOPSTUarst&display=swap"></noscript>
 <style>
 /* VOICE   occasion: a calm, premium personal site
    IDEA    a gallery screening at night: dark rooms, lit screens, one blue spotlight on the developer
@@ -40,6 +43,10 @@ h1,h2,h3,h4{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;line-
 @keyframes up{from{opacity:0;transform:translateY(40px)}}
 @keyframes fd{from{opacity:0;transform:translateY(10px)}}
 .fade{animation:fd .6s both}
+/* blurred 16px preview under every photo until the real file arrives */
+.ph{background:#16204a var(--ph) center/cover no-repeat}
+.ph img{transition:opacity .5s}
+.js .ph img:not(.ld){opacity:0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -62,7 +69,7 @@ h1,h2,h3,h4{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;line-
 </style>
 <nav class="nav" id="nav"><div class="wrap">
 <a href="#top" class="logo">orasta<b>.</b></a>
-<div class="links" id="links"><a href="#about">About</a><a href="#moments">Moments</a><a href="#work">Work</a><a href="#skills">Skills</a><a href="#journey">Journey</a><a href="#contact">Contact</a></div>
+<div class="links" id="links"><a href="#about">About</a><a href="#moments">Moments</a><a href="#work">Work</a><a href="#skills">Skills</a><a href="#journey">Journey</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a></div>
 <button class="mbtn" id="mbtn" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
 </div></nav>
 
@@ -91,12 +98,13 @@ h1,h2,h3,h4{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;line-
 .rf{display:flex;justify-content:space-between;align-items:baseline;margin:0;font:500 3.8cqw var(--mono);color:#6b7390}
 .rf b{color:#141b33;font:400 7.4cqw var(--serif)}
 .phc{position:relative;aspect-ratio:3/2}
-.phc img{width:100%;height:100%;object-fit:cover;object-position:62% 45%}
+.phc img{width:100%;height:100%;object-fit:cover}
 .phc span{position:absolute;left:10px;bottom:10px;font:500 10px var(--mono);letter-spacing:.12em;text-transform:uppercase;background:rgba(10,16,36,.75);padding:6px 9px;border-radius:99px}
 .vt{background:#111a39;border:1px solid var(--line);padding:16px 14px;width:clamp(92px,8.6vw,124px)}
 .vt b{display:block;font:400 clamp(22px,2.3vw,32px)/.96 var(--cond);color:#ece4cc;text-transform:uppercase;letter-spacing:.01em}
 .vt span{display:block;margin-top:12px;font:500 10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
 .bw{position:absolute;z-index:2;left:0;right:0;bottom:0;height:84%;display:flex;justify-content:center;align-items:flex-end;padding-left:12%;pointer-events:none}
+.bw picture{display:contents}
 .bust{height:100%;width:auto;max-width:none;animation:up 1.4s .1s both}
 .hero::after{content:"";position:absolute;inset:auto 0 0;height:34%;z-index:3;background:linear-gradient(180deg,rgba(10,16,36,0),rgba(10,16,36,.9));pointer-events:none}
 .htxt{position:absolute;z-index:4;left:max(5vw,16px);bottom:9%;animation:up 1.2s .5s both}
@@ -117,10 +125,10 @@ h1,h2,h3,h4{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;line-
     <span class="k">return</span> debit - credit; <span class="c">// 0.00 ✓</span>
 }</pre></div></div>
  <div class="fc c2"><div class="fl rep"><p class="rh">November report<span>Balanced ✓</span></p><div class="bars"><i style="height:46%"></i><i style="height:62%"></i><i style="height:55%"></i><i style="height:74%"></i><i style="height:68%"></i><i style="height:92%"></i></div><p class="rf"><span>Difference</span><b>0.00</b></p></div></div>
- <div class="fc c3"><div class="fl phc"><img src="img/devfest.webp" alt="Orasta on stage at DevFest 2025"><span>DevFest 2025</span></div></div>
+ <div class="fc c3"><div class="fl phc ph" style="--ph:url(data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAABwAgCdASoQAAoAAkA4JbACdLoAAziYLmpOoGugAP74p3YSgEqfPhyessd2+wKOS2rGhtX+yW4AtQ3qEJOctNRSY8Fxcqp2fNcRmwC3gK2/wDdTmeVhxmBxRPEt3RGusgOOerF+hfNocXrgy0cEcnCg5rw9nPQAAAA=)"><picture><source type="image/avif" srcset="img/europython-400.avif 400w, img/europython-800.avif 800w" sizes="(max-width:600px) 40vw, 21vw"><img src="img/europython-400.webp" srcset="img/europython-400.webp 400w, img/europython-800.webp 800w" sizes="(max-width:600px) 40vw, 21vw" width="800" height="500" alt="Orasta in the main hall of EuroPython 2026 in Kraków" fetchpriority="low" decoding="async"></picture><span>EuroPython 2026</span></div></div>
  <div class="fc c4"><div class="fl vt"><b>Code<br>that<br>adds up</b><span>since 2022</span></div></div>
 </div>
-<div class="bw"><img class="bust" src="img/orasta.webp" alt="Portrait of Orasta Mirdadoeva"></div>
+<div class="bw"><picture><source type="image/avif" srcset="img/orasta-320.avif 320w, img/orasta-560.avif 560w, img/orasta-900.avif 900w" sizes="(max-width:600px) 20vh, 41vh"><img class="bust" src="img/orasta-560.webp" srcset="img/orasta-320.webp 320w, img/orasta-560.webp 560w, img/orasta-900.webp 900w" sizes="(max-width:600px) 20vh, 41vh" width="900" height="1838" alt="Portrait of Orasta Mirdadoeva" fetchpriority="high"></picture></div>
 <div class="htxt">
  <p class="eye">Hi, I'm Orasta</p>
  <h1>Software Developer<br>&amp; C# Specialist</h1>
@@ -161,8 +169,8 @@ h1,h2,h3,h4{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;line-
 <style>
 .about{background:linear-gradient(165deg,#e8eff9 0%,#d3e1f5 55%,#bfd3f1 100%);color:var(--ink)}
 .ag{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(36px,6vw,96px);align-items:center}
-.pframe{margin:0;position:relative;aspect-ratio:4/5;border-radius:999px 999px 20px 20px;overflow:hidden;background:#2a62d8}
-.pframe img{width:100%;height:100%;object-fit:cover;object-position:50% 35%}
+.pframe{margin:0;position:relative;aspect-ratio:4/5;border-radius:999px 999px 20px 20px;overflow:hidden}
+.pframe img{width:100%;height:100%;object-fit:cover}
 .pframe::after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(180deg,transparent,rgba(15,23,48,.7))}
 .pframe figcaption{position:absolute;left:0;right:0;bottom:16px;z-index:3;text-align:center;font:500 11px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:#fff}
 .about .eye{color:#4a5675}
@@ -176,11 +184,11 @@ h1,h2,h3,h4{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;line-
 </style>
 <section class="band about" id="about">
 <div class="wrap ag">
- <figure class="pframe rv"><img src="img/about.webp" alt="Orasta working on her laptop" loading="lazy"><figcaption>Orasta · C# developer</figcaption></figure>
+ <figure class="pframe ph rv" style="--ph:url(data:image/webp;base64,UklGRr4AAABXRUJQVlA4ILIAAADQBACdASoQABQAPp0+mUgloyKhMAgAsBOJZAC7H8G6AFP4KX2jvSCl/zPbSFOuAAD+7Uw6Pm5Le4jMuCzjvliRcioPDqe1gveqJRPaOdqBBf/9EEJPzu4jiMtDZkrlgPQNAqb16GAvpmj4W5flMswNx1q47+oi+73190yYxs7bcVqP5GzZG1M4SpzG9mUwequ/9YWLR/2Q0KkypBD47CrLc661TRSR79JIxJnigqnRL0AA)"><picture><source type="image/avif" srcset="img/about-400.avif 400w, img/about-800.avif 800w" sizes="(max-width:820px) 56vw, (max-width:1240px) 36vw, 440px"><img src="img/about-400.webp" srcset="img/about-400.webp 400w, img/about-800.webp 800w" sizes="(max-width:820px) 56vw, (max-width:1240px) 36vw, 440px" width="800" height="1000" alt="Orasta sitting cross-legged with her laptop" loading="lazy" decoding="async"></picture><figcaption>Orasta · C# developer</figcaption></figure>
  <div class="rv">
   <p class="eye ln">About me</p>
   <h2>I'm Orasta, a software developer who came to code through a chemistry classroom and an accounting office, and kept the <em>precision</em> from both.</h2>
-  <p class="lede">I build web applications with C#, ASP.NET Core and Blazor on top of SQL Server, and use Python for scripts, automation and data work. Since November 2022 I've been on the development team at Silk Road Professionals. Outside work I help grow the tech community in Khujand as a Google Developer Groups organizer.</p>
+  <p class="lede">I build web applications with C#, ASP.NET Core and Blazor on top of SQL Server, and use Python for scripts, automation and data work. Since November 2022 I've been on the development team at Silk Road Professionals. Outside work I help grow the tech community in Khujand as a Google Developer Groups organizer. In 2026 I led a Django Girls workshop in Gulakandoz and went to my first EuroPython in Kraków.</p>
   <dl class="facts"><div><dt>B.Sc.</dt><dd>Khujand State University</dd></div><div><dt>C# · .NET</dt><dd>Main stack</dd></div><div><dt>Khujand</dt><dd>Tajikistan</dd></div><div><dt>Open</dt><dd>To projects and collaboration</dd></div></dl>
  </div>
 </div>
@@ -195,8 +203,8 @@ h1,h2,h3,h4{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;line-
 .stage{position:relative;height:clamp(200px,30vw,420px);margin:clamp(36px,5vw,64px) 0 clamp(80px,9vw,120px);perspective:1400px;touch-action:pan-y;outline:none}
 .stage::after{content:"";position:absolute;left:8%;right:8%;bottom:-90px;height:160px;background:radial-gradient(50% 50% at 50% 50%,rgba(143,184,255,.16),transparent 70%);pointer-events:none}
 .slide{position:absolute;left:50%;top:0;width:clamp(260px,46vw,640px);border-radius:12px;transform:translateX(-50%);transition:transform .9s cubic-bezier(.2,.7,.2,1),opacity .9s;cursor:pointer;-webkit-box-reflect:below 6px linear-gradient(transparent 64%,rgba(255,255,255,.16))}
-.shot{aspect-ratio:16/10;border-radius:12px;overflow:hidden;background:#111a39;box-shadow:0 30px 60px -26px #000}
-.shot img{width:100%;height:100%;object-fit:cover;object-position:var(--op,50% 50%);-webkit-user-drag:none;user-select:none}
+.shot{aspect-ratio:16/10;border-radius:12px;overflow:hidden;box-shadow:0 30px 60px -26px #000}
+.shot img{width:100%;height:100%;object-fit:cover;-webkit-user-drag:none;user-select:none}
 .slide::after{content:"";position:absolute;inset:0;border-radius:12px;background:#0a1024;opacity:.55;transition:opacity .9s;pointer-events:none}
 .slide.on::after{opacity:0}
 .wfoot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:24px 40px;align-items:end}
@@ -206,19 +214,22 @@ h1,h2,h3,h4{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;line-
 @media(max-width:760px){.wfoot{grid-template-columns:1fr}.now{display:none}}
 </style>
 <section class="band mom" id="moments">
-<div class="wrap whead rv"><p class="eye">Moments</p><p class="now">Now screening</p><p class="cnt"><b id="wn">01</b> / 07</p></div>
+<div class="wrap whead rv"><p class="eye">Moments</p><p class="now">Now screening</p><p class="cnt"><b id="wn">01</b> / 10</p></div>
 <div class="stage" id="stage" tabindex="0" aria-roledescription="carousel" aria-label="Moments, use arrow keys">
- <div class="slide" data-i="0"><div class="shot" style="--op:50% 28%"><img src="img/techwomen.webp" alt="TechWomen 2025 finalists at American Spaces in Tajikistan" loading="lazy" draggable="false"></div></div>
- <div class="slide" data-i="1"><div class="shot" style="--op:62% 50%"><img src="img/devfest.webp" alt="Orasta on stage at DevFest 2025" loading="lazy" draggable="false"></div></div>
- <div class="slide" data-i="2"><div class="shot" style="--op:55% 40%"><img src="img/dotnetconf.webp" alt="Orasta at .NET Conf Khujand" loading="lazy" draggable="false"></div></div>
- <div class="slide" data-i="3"><div class="shot" style="--op:62% 30%"><img src="img/gdg.webp" alt="Orasta next to the GDG Khujand banner" loading="lazy" draggable="false"></div></div>
- <div class="slide" data-i="4"><div class="shot" style="--op:30% 45%"><img src="img/techmakers.webp" alt="Orasta at her computer during Google Techmakers" loading="lazy" draggable="false"></div></div>
- <div class="slide" data-i="5"><div class="shot" style="--op:35% 50%"><img src="img/dev.webp" alt="Orasta writing code at two monitors" loading="lazy" draggable="false"></div></div>
- <div class="slide" data-i="6"><div class="shot" style="--op:50% 50%"><img src="img/classroom.webp" alt="Orasta teaching a chemistry class" loading="lazy" draggable="false"></div></div>
+ <div class="slide" data-i="0"><div class="shot ph" style="--ph:url(data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAABwAgCdASoQAAoAAkA4JbACdLoAAziYLmpOoGugAP74p3YSgEqfPhyessd2+wKOS2rGhtX+yW4AtQ3qEJOctNRSY8Fxcqp2fNcRmwC3gK2/wDdTmeVhxmBxRPEt3RGusgOOerF+hfNocXrgy0cEcnCg5rw9nPQAAAA=)"><picture data-img="europython" data-w="1400"><source type="image/avif"><img width="800" height="500" alt="Orasta in the main hall of EuroPython 2026 in Kraków" draggable="false"></picture></div></div>
+ <div class="slide" data-i="1"><div class="shot ph" style="--ph:url(data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAAAQAgCdASoQAAoAAkA4JaACdAEN5DCJYN/4AP7pXSdBxKvNnhiAO2KEjD9u3FnYYCg1UDp5D67zcaCfWi1cUm87dM2Y+QT84INqfTzun9LztTpSvM6DPvQcDhX8H+1pB/7bXcgAAAA=)"><picture data-img="django-girls" data-w="1400"><source type="image/avif"><img width="800" height="500" alt="Orasta live coding at the Django Girls Gulakandoz workshop" draggable="false"></picture></div></div>
+ <div class="slide" data-i="2"><div class="shot ph" style="--ph:url(data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAAAwAgCdASoQAAoAAkA4JQBOkCYjL7eRRJ+KQADifmW7ioSQPsPbvVgPkfPvVm6NgTzubPKVoqtbek0Lnc5vxPzhSarsE070675JBjjA22T/apBszAY/ktvCkjdKFdknvLr6Qi5Ip/2Ya/dGoKsc+TECHIkAAA==)"><picture data-img="techwomen" data-w="960"><source type="image/avif"><img width="800" height="500" alt="TechWomen 2025 finalists at American Spaces in Tajikistan" draggable="false"></picture></div></div>
+ <div class="slide" data-i="3"><div class="shot ph" style="--ph:url(data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAAAwAgCdASoQAAoAAkA4JZgCdAEQe3Qg01jEAAD+6FHg+2NBnoQV+vo94WLyjQJSApndULpK9YklMzh6yJ3xcI3OUPlAvfSfZWz08lnlQvdrausOsAbNdsYmaO05PEAA)"><picture data-img="devfest" data-w="1280"><source type="image/avif"><img width="800" height="500" alt="Orasta on stage at DevFest 2025" draggable="false"></picture></div></div>
+ <div class="slide" data-i="4"><div class="shot ph" style="--ph:url(data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAAAwAgCdASoQAAoAAkA4JZQCdAYv/qiPFW/0MADicR80VkJAv7PYP/ra25nFoyp/LHNPzUtFRmied+4ZHxP5LbNDbTCRfM5yaYZm68EMCz8ztSKvd5rcsA+c5Sjej/R4XiR9lRwUMDmjt+wL/65LJQggAAA=)"><picture data-img="techmakers" data-w="1400"><source type="image/avif"><img width="800" height="500" alt="Orasta at her computer in the office" draggable="false"></picture></div></div>
+ <div class="slide" data-i="5"><div class="shot ph" style="--ph:url(data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAADwAQCdASoQAAoAAkA4JbACdAD6mEodVAAA/vqFCmMHHZcy6xo/mdn2ipgaMyu6LbKEqDGevWOa7edT9NRzMjcmepillDZDH2bTwaJvj00puveVVfov/3+J+sWn8OFTQj+lWsN6PvQHmlfC7Cy8IyHNKjTfEhLf87L3qAAA)"><picture data-img="dotnetconf" data-w="1400"><source type="image/avif"><img width="800" height="500" alt="Orasta at .NET Conf Khujand 2023" draggable="false"></picture></div></div>
+ <div class="slide" data-i="6"><div class="shot ph" style="--ph:url(data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAAAQAgCdASoQAAoAAkA4JYgC7AEegYfa3GNAAP7qXptsFcYEezQzRZyuu2JvQm5+80+4s3AemaFNr8irpx3AqEeBQhMR3UzoxguGEX1O4V0aysmioKsj88N+kKrIj4hefw7TcPwiPmfXpMz1ilY4AAAA)"><picture data-img="gdg" data-w="1400"><source type="image/avif"><img width="800" height="500" alt="Orasta with the GDG Khujand team" draggable="false"></picture></div></div>
+ <div class="slide" data-i="7"><div class="shot ph" style="--ph:url(data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAADwAQCdASoQAAoAAkA4JYgCdADDmra4JIAA/v4yXXKkq+3eamfSn/YI0Ly6VQnzmbr3s4DrbSJ79wgDkuLehwyVhq7AIJvlXI/aeq9GbZG5PebGdrD1+Uz7C4JoFeI1NVp6KAAA)"><picture data-img="devcon" data-w="1400"><source type="image/avif"><img width="800" height="500" alt="Orasta speaking on stage at Silk Road Professionals DevCon 2023" draggable="false"></picture></div></div>
+ <div class="slide" data-i="8"><div class="shot ph" style="--ph:url(data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAAAQAgCdASoQAAoAAkA4JZQCdAEPD6f2SsgwAP7lO63H8La8HF1cdZn7rpXDQHu4W7B+ZH8UWQQymCozBtUXu7Z145tlquJpMfX4kohF86ew9B94UOHdjssG20y1HFGaKJwAAA==)"><picture data-img="dev" data-w="1400"><source type="image/avif"><img width="800" height="500" alt="Orasta writing code at two monitors" draggable="false"></picture></div></div>
+ <div class="slide" data-i="9"><div class="shot ph" style="--ph:url(data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAABQAgCdASoQAAoAAkA4JQBdgMXIzynyor5dhQAA/vmovBoNm/ntWxkGelwL28B133pD6ga1DyRtZqbwg3v1B1C9CPIWxcsR6mK339jkfq/et1BbyRPejQYtjJ1sfJXLL2hcZM9fHFXMjgQVXPUAIVOnug8BXBttUQAAAA==)"><picture data-img="classroom" data-w="1400"><source type="image/avif"><img width="800" height="500" alt="Orasta teaching a chemistry class" draggable="false"></picture></div></div>
 </div>
 <div class="wrap wfoot">
- <div id="wbox"><p class="eye" id="wk">Mentorship &amp; exchange · 2025</p><h3 id="wt">TechWomen finalist</h3></div>
- <p id="wd">Selected as a finalist for TechWomen, the program that empowers women in STEM through mentorship and exchange.</p>
+ <div id="wbox"><p class="eye" id="wk">Kraków · July 2026</p><h3 id="wt">EuroPython 2026</h3></div>
+ <p id="wd">My first EuroPython: talks, new tools and people from Python communities all over Europe.</p>
  <div class="wbtns"><button class="cbtn" id="wprev" aria-label="Previous moment">←</button><button class="cbtn" id="wnext" aria-label="Next moment">→</button></div>
 </div>
 </section>
@@ -398,10 +409,10 @@ h1,h2,h3,h4{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;line-
 </style>
 <section class="band jour" id="journey">
 <div class="wrap jg">
- <div class="dial rv" id="dial" tabindex="0" role="slider" aria-label="Year" aria-valuemin="2012" aria-valuemax="2025" aria-valuenow="2025"><svg viewBox="0 0 440 440" id="dsvg" aria-hidden="true"></svg><div class="dc"><b id="dy">2025</b><span id="dk">06 / 06</span></div></div>
+ <div class="dial rv" id="dial" tabindex="0" role="slider" aria-label="Year" aria-valuemin="2012" aria-valuemax="2026" aria-valuenow="2026"><svg viewBox="0 0 440 440" id="dsvg" aria-hidden="true"></svg><div class="dc"><b id="dy">2026</b><span id="dk">07 / 07</span></div></div>
  <div class="rv">
   <p class="eye ln">Journey</p><h2>Education and <em>experience</em></h2>
-  <div class="jitem" id="ji" aria-live="polite"><p class="jd" id="jd">2025</p><h3 id="jt">TechWomen finalist</h3><p class="jo" id="jo">Mentorship and exchange program</p><p class="jx" id="jx">Selected as a finalist for TechWomen, which empowers women in STEM through mentorship and professional exchange.</p></div>
+  <div class="jitem" id="ji" aria-live="polite"><p class="jd" id="jd">2026</p><h3 id="jt">Django Girls and EuroPython</h3><p class="jo" id="jo">Gulakandoz and Kraków</p><p class="jx" id="jx">Led a Django Girls workshop for beginners in Gulakandoz, then joined the Python community at EuroPython in Kraków.</p></div>
   <div class="jnav"><button class="cbtn" id="jp" aria-label="Previous year">←</button><button class="cbtn" id="jn" aria-label="Next year">→</button></div>
  </div>
 </div>
@@ -431,16 +442,71 @@ h1,h2,h3,h4{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;line-
 </style>
 <section class="band nums" id="community">
 <div class="wrap ng">
- <div class="rv"><p class="eye">Community</p><p class="nk"><span id="ck">03</span> / 03 · Highlights</p><div class="bign" id="bign" data-g="3">3</div><p class="nlbl">community highlights</p><div class="nline"></div></div>
+ <div class="rv"><p class="eye">Community</p><p class="nk"><span id="ck">06</span> / 06 · Highlights</p><div class="bign" id="bign" data-g="6">6</div><p class="nlbl">community highlights</p><div class="nline"></div></div>
  <div class="rv"><h2>Outside of work, <em>in the community</em></h2>
   <ol class="certs" id="certs">
-   <li class="lit"><span>01</span><b>TechWomen 2025 Finalist</b><em>2025</em><p>Selected for the program that empowers women in STEM through mentorship and exchange.</p></li>
-   <li class="lit"><span>02</span><b>Google Techmakers</b><em>2024</em><p>Built technical skills and connected with other women in technology.</p></li>
-   <li class="lit"><span>03</span><b>GDG Khujand organizer</b><em>Ongoing</em><p>Events, workshops and knowledge sharing for the local developer community.</p></li>
+   <li class="lit"><span>01</span><b>EuroPython 2026</b><em>2026</em><p>My first time at the European Python conference, in Kraków.</p></li>
+   <li class="lit"><span>02</span><b>Django Girls Gulakandoz</b><em>2026</em><p>A one-day Python and Django workshop for girls and women taking their first steps in code.</p></li>
+   <li class="lit"><span>03</span><b>TechWomen 2025 Finalist</b><em>2025</em><p>Selected for the program that empowers women in STEM through mentorship and exchange.</p></li>
+   <li class="lit"><span>04</span><b>Google Techmakers</b><em>2024</em><p>Built technical skills and connected with other women in technology.</p></li>
+   <li class="lit"><span>05</span><b>SRP DevCon speaker</b><em>2023</em><p>Spoke at the Silk Road Professionals developer conference.</p></li>
+   <li class="lit"><span>06</span><b>GDG Khujand organizer</b><em>Ongoing</em><p>Events, workshops and knowledge sharing for the local developer community.</p></li>
   </ol>
  </div>
 </div>
 </section>
+
+<style>
+.gal{background:linear-gradient(180deg,#f5f3ee,#e9edf5);color:var(--ink)}
+.gal .eye{color:#58607a}
+.gal h2{font-size:clamp(40px,5vw,72px);margin:28px 0 clamp(28px,4vw,48px)}
+.gal h2 em{color:#3463c9}
+.gg{display:grid;gap:12px}
+.gr{display:flex;gap:12px}
+.gi{position:relative;flex:var(--ar) 1 0;aspect-ratio:var(--ar);border-radius:12px;overflow:hidden;display:block;cursor:zoom-in}
+.gi img{width:100%;height:100%;object-fit:cover;object-position:var(--op,50% 50%);transition:opacity .5s,transform .9s cubic-bezier(.2,.7,.2,1)}
+.gi span{position:absolute;inset:auto 0 0;padding:44px 16px 14px;font:500 11px/1.5 var(--mono);letter-spacing:.06em;color:#fff;background:linear-gradient(transparent,rgba(10,16,36,.78));opacity:0;transition:opacity .3s}
+@media(hover:hover){.gi:hover img{transform:scale(1.035)}.gi:hover span{opacity:1}}
+.gi:focus-visible span{opacity:1}
+.gi:focus-visible{outline-color:var(--sky)}
+@media(max-width:760px){.gg{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:dense;gap:8px}.gr{display:contents}.gi{aspect-ratio:1}.gi.big{grid-column:1/-1;aspect-ratio:var(--ar)}}
+.lb{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:rgba(8,12,28,.96);color:var(--txt)}
+.lb[open]{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:14px;padding:max(16px,2vh) max(16px,3vw)}
+.lb::backdrop{background:transparent}
+.lb figure{margin:0;display:grid;place-items:center;min-height:0}
+.lb figure img{display:block;border-radius:10px;width:min(100%,calc((100dvh - 120px)*var(--ar)));aspect-ratio:var(--ar);object-fit:cover;background:center/cover no-repeat;touch-action:pan-y}
+.lbf{display:flex;align-items:center;gap:10px}
+.lbf p{margin:0 auto 0 0;font-size:14px;color:#c4cbe0}
+.lbf p b{display:block;font:500 11px var(--mono);letter-spacing:.14em;color:var(--mute);margin-bottom:2px}
+</style>
+<section class="band gal" id="gallery">
+<div class="wrap">
+ <div class="rv"><p class="eye ln">Gallery</p><h2>At the desk, on stage, <em>in the room</em></h2></div>
+ <div class="gg" id="gg">
+ <div class="gr">
+  <a class="gi ph big" href="img/g-mentoring-1400.webp" data-img="g-mentoring" style="--ar:1.5;--ph:url(data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAAAwAgCdASoQAAsAAkA4JYwCdAYstV4tKdikAAD+uCqWu781TM1hVqP+fwdBH1Z2xRv4+p8H8f+21nEQavsD7+XwqcJy5uuXp1b1EPmP8H7f0wTFe8M7wrUDvREQ7VIdVqcXw33BPfGNSvKX1HM+cMsejAAAAA==)"><picture><source type="image/avif" srcset="img/g-mentoring-400.avif 400w, img/g-mentoring-800.avif 800w" sizes="(max-width:760px) 60vw, (max-width:1240px) 36vw, 450px"><img src="img/g-mentoring-400.webp" srcset="img/g-mentoring-400.webp 400w, img/g-mentoring-800.webp 800w" sizes="(max-width:760px) 60vw, (max-width:1240px) 36vw, 450px" width="800" height="533" alt="Orasta helping three workshop participants with their code" loading="lazy" decoding="async"></picture><span>Django Girls Gulakandoz, 2026</span></a>
+  <a class="gi ph" href="img/g-pycharm-1400.webp" data-img="g-pycharm" style="--ar:0.8;--op:50% 45%;--ph:url(data:image/webp;base64,UklGRqYAAABXRUJQVlA4IJoAAADwAwCdASoQABQAPp0+mUgloyKhMAgAsBOJYwC7ACIE/MgeK4nBdSCQAP3vrBajCPtytH+F44sj17qWYjaqtf6+beykh7zkFifjp1AUipd5qgEv1yY+nykBONDKUUg9bPT+ipvux8Nbwukj1CbpSgNe7IOWqOLcBuLLeN7znrf4Nz6pQ4f3waxRNju4o8xu8wYA2J5q+/kAAAAA)"><picture><source type="image/avif" srcset="img/g-pycharm-400.avif 400w, img/g-pycharm-800.avif 800w" sizes="(max-width:760px) 30vw, (max-width:1240px) 20vw, 240px"><img src="img/g-pycharm-400.webp" srcset="img/g-pycharm-400.webp 400w, img/g-pycharm-800.webp 800w" sizes="(max-width:760px) 30vw, (max-width:1240px) 20vw, 240px" width="800" height="1000" alt="Orasta at the PyCharm stand at EuroPython" loading="lazy" decoding="async"></picture><span>EuroPython, Kraków, 2026</span></a>
+  <a class="gi ph" href="img/g-desk-1400.webp" data-img="g-desk" style="--ar:1.5;--op:12% 50%;--ph:url(data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAAAQAgCdASoQAAsAAkA4JZwAD5SvJxURczMoAP7zZdXSenDxwno/nl16W5XUYVql1qn+Zd9urK0Y8RJLKyi6s2zJ7+2UoG/h0gNLEtCL9YetHyfA0RYPjcaW2PvgSj+o0xvmloa1GItktkzlpguLVOOoJrg1gAAA)"><picture><source type="image/avif" srcset="img/g-desk-400.avif 400w, img/g-desk-800.avif 800w" sizes="(max-width:760px) 30vw, (max-width:1240px) 36vw, 450px"><img src="img/g-desk-400.webp" srcset="img/g-desk-400.webp 400w, img/g-desk-800.webp 800w" sizes="(max-width:760px) 30vw, (max-width:1240px) 36vw, 450px" width="800" height="533" alt="Orasta at her desk in front of a code editor" loading="lazy" decoding="async"></picture><span>At work, Silk Road Professionals, 2024</span></a>
+ </div>
+ <div class="gr">
+  <a class="gi ph" href="img/g-devcon-smile-1400.webp" data-img="g-devcon-smile" style="--ar:0.8;--op:50% 15%;--ph:url(data:image/webp;base64,UklGRsQAAABXRUJQVlA4ILgAAAAwBACdASoQABQAPp0+mUgloyKhMAgAsBOJYwC7AYw67fKLZgJU0zMTfGAA/pUGDw0pKxcB4GdH21pHPv2XQk6t4AwZRVd4N6kEozLZX0cgZZB1xCocGoYFKHui6Nf4bOcWksYvHtNJMr9qdCKfshbUs97rbwU08YWQ8dz6FLN1cHJjnafM+VsTcboYJum4uHz6yrSSRUGUrNPZM6vFas1RbuHZ8GQIlgwzkQBN+wPpDk1jLFN9IAAA)"><picture><source type="image/avif" srcset="img/g-devcon-smile-400.avif 400w, img/g-devcon-smile-800.avif 800w" sizes="(max-width:760px) 30vw, (max-width:1240px) 20vw, 240px"><img src="img/g-devcon-smile-400.webp" srcset="img/g-devcon-smile-400.webp 400w, img/g-devcon-smile-800.webp 800w" sizes="(max-width:760px) 30vw, (max-width:1240px) 20vw, 240px" width="800" height="1000" alt="Orasta laughing at DevCon 2023, wearing a speaker badge" loading="lazy" decoding="async"></picture><span>SRP DevCon, 2023</span></a>
+  <a class="gi ph big" href="img/g-django-team-1400.webp" data-img="g-django-team" style="--ar:1.5;--ph:url(data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAACQAgCdASoQAAsAAkA4JYgCdIE02PAZ1KNvl1UcMAD+zgMp7+XPr2JaqvcxBcGe4kHantjpPPJgh134sM7SdBIepHtKWYImthfSSjZVUPpo0DttyufdkFNpSbqT+sYxnIk9Eazn7R1D9wu7zjB2TSikeSHZxvZhIQAAAA==)"><picture><source type="image/avif" srcset="img/g-django-team-400.avif 400w, img/g-django-team-800.avif 800w" sizes="(max-width:760px) 60vw, (max-width:1240px) 36vw, 450px"><img src="img/g-django-team-400.webp" srcset="img/g-django-team-400.webp 400w, img/g-django-team-800.webp 800w" sizes="(max-width:760px) 60vw, (max-width:1240px) 36vw, 450px" width="800" height="533" alt="Orasta with the Django Girls Gulakandoz participants" loading="lazy" decoding="async"></picture><span>Django Girls Gulakandoz, 2026</span></a>
+  <a class="gi ph" href="img/g-krakow-1400.webp" data-img="g-krakow" style="--ar:0.8;--op:50% 75%;--ph:url(data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAACwBACdASoQABQAPp0+mUgloyKhMAgAsBOJYwCdGuAt/8BB8HxoBF0gmfoFeO4AAP7iKyjDXpr5lXiDuUDlWg3aQ6g/z1cXd+ork+VvHkV9wWJwE9lx5aBR+14u4X/q5rl2RjnpVBoL+fxFcjn4WxiCF47TbTaERI6xy/vPvnuVJ0c72vxxEhaj07yYZxtyAzkmeml4OQmAAA==)"><picture><source type="image/avif" srcset="img/g-krakow-400.avif 400w, img/g-krakow-800.avif 800w" sizes="(max-width:760px) 30vw, (max-width:1240px) 20vw, 240px"><img src="img/g-krakow-400.webp" srcset="img/g-krakow-400.webp 400w, img/g-krakow-800.webp 800w" sizes="(max-width:760px) 30vw, (max-width:1240px) 20vw, 240px" width="800" height="1000" alt="Orasta on the main square in Kraków" loading="lazy" decoding="async"></picture><span>Kraków, 2026</span></a>
+ </div>
+ <div class="gr">
+  <a class="gi ph" href="img/g-headphones-1400.webp" data-img="g-headphones" style="--ar:1.5;--op:45% 50%;--ph:url(data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAAAQAgCdASoQAAsAAkA4JZwCdAEXYoEw/2lQAP7v16vveMhOH0mtsY8mMidhFu8Yy4e7PvFBrWSKLJQ1I9dTSvkQHLQBLznS9GsgvtCqlOmGp53lmuZnG1VdWN2t9SchnIIzYTrq7BkwfrgA)"><picture><source type="image/avif" srcset="img/g-headphones-400.avif 400w, img/g-headphones-800.avif 800w" sizes="(max-width:760px) 30vw, (max-width:1240px) 36vw, 450px"><img src="img/g-headphones-400.webp" srcset="img/g-headphones-400.webp 400w, img/g-headphones-800.webp 800w" sizes="(max-width:760px) 30vw, (max-width:1240px) 36vw, 450px" width="800" height="533" alt="Orasta smiling at her desk with headphones on" loading="lazy" decoding="async"></picture><span>Silk Road Professionals, 2022</span></a>
+  <a class="gi ph" href="img/g-teamwork-1400.webp" data-img="g-teamwork" style="--ar:1.5;--op:40% 50%;--ph:url(data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAAAQAgCdASoQAAsAAkA4JZQCdAYuvWKgZdqAAPz3Cl7P2OvsR2HD49zluxDYYWh/tinj9+D9r3HdO33VR/KkjsweO57ndCGYSelZT25guTpvLgmZ79iUj7hExeMIXk2PwiXrMG0taGZ5omkky0GbM3FjKhDausagAAA=)"><picture><source type="image/avif" srcset="img/g-teamwork-400.avif 400w, img/g-teamwork-800.avif 800w" sizes="(max-width:760px) 30vw, (max-width:1240px) 36vw, 450px"><img src="img/g-teamwork-400.webp" srcset="img/g-teamwork-400.webp 400w, img/g-teamwork-800.webp 800w" sizes="(max-width:760px) 30vw, (max-width:1240px) 36vw, 450px" width="800" height="533" alt="Orasta discussing code with two colleagues" loading="lazy" decoding="async"></picture><span>With the team, Silk Road Professionals, 2024</span></a>
+  <a class="gi ph" href="img/g-pyladies-1400.webp" data-img="g-pyladies" style="--ar:0.8;--op:50% 20%;--ph:url(data:image/webp;base64,UklGRqYAAABXRUJQVlA4IJoAAABQBACdASoQABQAPp0+mUgloyKhMAgAsBOJQBOkBLhJl8APDdcr7c3zCaqAAP7Tn8kQH7S0B/x0qxtLY0o4xTDKPHlTo82pMa2ddGeFrdpqUvAYuzrz9DzozDo5pZIpaHXDUqeeEkRFllB2/xP0FmtP1JvQencJSGC87qBv10o0nWW9uuQlehYVcPaLoLPg3D5ydgaOclM5SyAA)"><picture><source type="image/avif" srcset="img/g-pyladies-400.avif 400w, img/g-pyladies-800.avif 800w" sizes="(max-width:760px) 30vw, (max-width:1240px) 20vw, 240px"><img src="img/g-pyladies-400.webp" srcset="img/g-pyladies-400.webp 400w, img/g-pyladies-800.webp 800w" sizes="(max-width:760px) 30vw, (max-width:1240px) 20vw, 240px" width="800" height="1000" alt="Orasta next to the PyLadiesCon banner at EuroPython" loading="lazy" decoding="async"></picture><span>PyLadiesCon stand, EuroPython 2026</span></a>
+ </div>
+ <div class="gr">
+  <a class="gi ph" href="img/g-devcon-hall-1400.webp" data-img="g-devcon-hall" style="--ar:1.5;--op:50% 50%;--ph:url(data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAAAwAgCdASoQAAsAAkA4JZwCdAYvXRiUJiG7AAD+wG+VufkDoBS3al9yHZpamOCBQkUPfWiVziOmZyfBA/D33WchT50w2HO5hUxkpTfgmGvM1oMgkHSVpZaSUWIUapdEbHzCxu2MDWLNDgAA)"><picture><source type="image/avif" srcset="img/g-devcon-hall-400.avif 400w, img/g-devcon-hall-800.avif 800w" sizes="(max-width:760px) 30vw, (max-width:1240px) 36vw, 450px"><img src="img/g-devcon-hall-400.webp" srcset="img/g-devcon-hall-400.webp 400w, img/g-devcon-hall-800.webp 800w" sizes="(max-width:760px) 30vw, (max-width:1240px) 36vw, 450px" width="800" height="533" alt="Orasta applauding a talk at DevCon 2023" loading="lazy" decoding="async"></picture><span>SRP DevCon, 2023</span></a>
+  <a class="gi ph" href="img/g-ictweek-1400.webp" data-img="g-ictweek" style="--ar:0.8;--op:50% 60%;--ph:url(data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAAAQBACdASoQABQAPp0+mUgloyKhMAgAsBOJbACdMoAC8Xa44pgs4VelYAD+cvJoyPtHnQR3IBSa/jBBMIC/rQc2vWGu2T0xmUUn4GkXHIdejaxjDdW9ZPF97a+XOfBPZjk3P3X/jd8zv7In2IK0715Ay+3QfniGCpuXSlQ9Q6YSGZ84bAFM0sPRWU/4bnLGO6QN7DFd43n+MlUtHoAAAA==)"><picture><source type="image/avif" srcset="img/g-ictweek-400.avif 400w, img/g-ictweek-800.avif 800w" sizes="(max-width:760px) 30vw, (max-width:1240px) 20vw, 240px"><img src="img/g-ictweek-400.webp" srcset="img/g-ictweek-400.webp 400w, img/g-ictweek-800.webp 800w" sizes="(max-width:760px) 30vw, (max-width:1240px) 20vw, 240px" width="800" height="1000" alt="Orasta at the entrance of ICT Week Uzbekistan 2026" loading="lazy" decoding="async"></picture><span>ICT Week Uzbekistan, Tashkent, 2026</span></a>
+  <a class="gi ph" href="img/g-dotnet24-1400.webp" data-img="g-dotnet24" style="--ar:1.5;--op:50% 50%;--ph:url(data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAABQAgCdASoQAAsAAkA4JYgCdAYtBTSK59iPxuQAzj5eIV2c1HBStB/V/NR2+0hQygtjL69vDW5G2GBnpJql1c1/LWIQwEeb2upecj3hNYjLJRErAk3U/IzjGi0dUwZfirGWX9licls1AwcttvMzDdYHyEVD7n4eBsX3m80m+RffEK6uSpgAAA==)"><picture><source type="image/avif" srcset="img/g-dotnet24-400.avif 400w, img/g-dotnet24-800.avif 800w" sizes="(max-width:760px) 30vw, (max-width:1240px) 36vw, 450px"><img src="img/g-dotnet24-400.webp" srcset="img/g-dotnet24-400.webp 400w, img/g-dotnet24-800.webp 800w" sizes="(max-width:760px) 30vw, (max-width:1240px) 36vw, 450px" width="800" height="533" alt="Orasta at .NET Conf 2024, organised by .NET Community Tajikistan" loading="lazy" decoding="async"></picture><span>.NET Conf, 2024</span></a>
+ </div>
+ </div>
+</div>
+</section>
+<dialog class="lb" id="lb" aria-label="Photo viewer"><figure><img id="lbi" alt=""></figure><div class="lbf"><p><b id="lbn"></b><span id="lbc" aria-live="polite"></span></p><button class="cbtn" id="lbp" aria-label="Previous photo">←</button><button class="cbtn" id="lbx" aria-label="Next photo">→</button><button class="cbtn" id="lbq" aria-label="Close photo viewer">✕</button></div></dialog>
 
 <style>
 .contact{background:radial-gradient(60% 46% at 50% 100%,#1d3373 0%,transparent 72%),linear-gradient(180deg,#0a1024,#0c1534);text-align:center;padding-bottom:0}
@@ -498,17 +564,29 @@ if(!RM)$$('[data-n]').forEach(el=>cIO.observe(el));
 
 /* moments carousel */
 const WD=[
+ ['Kraków · July 2026','EuroPython 2026','My first EuroPython: talks, new tools and people from Python communities all over Europe.'],
+ ['Workshop · March 2026','Django Girls Gulakandoz','A hands-on day for girls and women new to code: Python, Django and GitHub Codespaces, step by step to a first website.'],
  ['Mentorship & exchange · 2025','TechWomen finalist','Selected as a finalist for TechWomen, the program that empowers women in STEM through mentorship and exchange.'],
  ['Google Developer Groups · 2025','On stage at DevFest','DevFest 2025 with the GDG community, in a session on building scalable AI apps with Google Cloud Run and the Gemini API.'],
- ['.NET Community Tajikistan','.NET Conf Khujand','With the local .NET community, around the stack I work in every day.'],
- ['Community','GDG Khujand organizer','Helping build the local tech community through events, workshops and knowledge sharing.'],
  ['Google Developers · 2024','Google Techmakers','Building technical skills and connecting with other women in technology.'],
+ ['.NET Community Tajikistan · 2023','.NET Conf Khujand','With the local .NET community, around the stack I work in every day.'],
+ ['Community','GDG Khujand organizer','Helping build the local tech community through events, workshops and knowledge sharing.'],
+ ['Silk Road Professionals · 2023','Speaker at DevCon','On stage at the Silk Road Professionals developer conference.'],
  ['Silk Road Professionals · since 2022','Software developer','Designing, building and maintaining software with C#, Python, ASP.NET and SQL Server.'],
  ['Gymnasium #1 · 2017–2019','Chemistry teacher','Where it started: teaching chemistry to five grades, from 6th to 11th, and writing the curriculum.']];
 const slides=$$('.slide'),stage=$('#stage'),wbox=$('#wbox'),wd=$('#wd');let wi=0,held=0;
 const hold=()=>{held=Date.now()};
 const wPos=()=>{const n=slides.length;slides.forEach((s,i)=>{let d=i-wi;if(d>n/2)d-=n;if(d<-n/2)d+=n;const a=Math.abs(d);s.style.transform=`translateX(calc(-50% + ${d*60}%)) translateZ(${-a*240}px) rotateY(${-d*26}deg)`;s.style.opacity=a>2?0:1-a*.15;s.style.zIndex=10-a;s.style.pointerEvents=a>2?'none':'';s.classList.toggle('on',d===0);s.setAttribute('aria-hidden',d!==0)})};
-const wGo=i=>{wi=(i+slides.length)%slides.length;wPos();$('#wn').textContent=String(wi+1).padStart(2,'0');const[k,t,d]=WD[wi];$('#wk').textContent=k;$('#wt').textContent=t;wd.textContent=d;[wbox,wd].forEach(el=>{el.classList.remove('fade');void el.offsetWidth;el.classList.add('fade')})};
+/* carousel photos load only for the current slide and its neighbours, and only once the stage is close */
+const net=navigator.connection||{},slow=!!net.saveData||/2g|3g/.test(net.effectiveType||'');
+const show=im=>{const ok=()=>im.classList.add('ld');if(im.complete&&im.naturalWidth)ok();else im.addEventListener('load',ok,{once:true})};
+const WS='(max-width:600px) 200px, (max-width:1390px) 46vw, 640px';
+let near=false,seen=false;
+const wLoad=i=>{const p=$('picture',slides[(i+slides.length)%slides.length]),im=$('img',p);if(p.dataset.on)return im;p.dataset.on=1;
+ const ws=[400,800,+p.dataset.w],set=x=>ws.map(w=>`img/${p.dataset.img}-${w}.${x} ${w}w`).join(', '),sz=slow?'150px':WS,so=$('source',p);
+ so.sizes=im.sizes=sz;so.srcset=set('avif');im.srcset=set('webp');im.src=`img/${p.dataset.img}-800.webp`;show(im);return im};
+const wNear=()=>{if(!near)return;const im=wLoad(wi),k=wi,rest=()=>{[1,-1,2,-2].forEach(d=>wLoad(wi+d));/* slow network: small file first, then sharpen the slide in view */if(slow&&!net.saveData)setTimeout(()=>{if(k===wi){$('source',im.parentNode).sizes=im.sizes=WS}},1200)};if(im.classList.contains('ld'))rest();else im.addEventListener('load',rest,{once:true})};
+const wGo=i=>{wi=(i+slides.length)%slides.length;wPos();wNear();$('#wn').textContent=String(wi+1).padStart(2,'0');const[k,t,d]=WD[wi];$('#wk').textContent=k;$('#wt').textContent=t;wd.textContent=d;[wbox,wd].forEach(el=>{el.classList.remove('fade');void el.offsetWidth;el.classList.add('fade')})};
 wPos();
 $('#wprev').addEventListener('click',()=>{wGo(wi-1);hold()});
 $('#wnext').addEventListener('click',()=>{wGo(wi+1);hold()});
@@ -516,7 +594,10 @@ stage.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){wGo(wi-1);hold()}if
 let sx=null;
 stage.addEventListener('pointerdown',e=>{sx=e.clientX});
 stage.addEventListener('pointerup',e=>{if(sx===null)return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)>40)wGo(wi+(dx<0?1:-1));else{const s=e.target.closest('.slide');if(s&&+s.dataset.i!==wi)wGo(+s.dataset.i)}hold()});
-if(!RM)setInterval(()=>{if(Date.now()-held>7000&&!stage.matches(':hover'))wGo(wi+1)},4500);
+new IntersectionObserver(([e],o)=>{if(e.isIntersecting){near=true;wNear();o.disconnect()}},{rootMargin:'500px 0px'}).observe(stage);
+new IntersectionObserver(([e])=>{seen=e.isIntersecting},{threshold:.3}).observe(stage);
+if(!RM)setInterval(()=>{if(seen&&Date.now()-held>7000&&!stage.matches(':hover')&&wLoad(wi+1).classList.contains('ld'))wGo(wi+1)},4500);
+$$('.ph img[src]').forEach(show);
 
 /* what I build: tabs */
 const pvs=$$('.pv'),tabs=$$('.ptabs button');
@@ -588,7 +669,8 @@ const J=[[2012,'2012 – 2016','Bachelor of Science','Khujand State University',
  [2019,'2019 – 2023','Accountant','Silk Road Professionals','Managed financial records, prepared financial statements and carried out audits with precision and attention to detail.'],
  [2022,'Nov 2022 – Present','Software developer','Silk Road Professionals','Design, build and maintain software with the development team, using C#, Python, ASP.NET and SQL Server.'],
  [2024,'2024','Google Techmakers','Google Developers program',"Took part in Google's Techmakers program, building technical skills and connecting with other women in technology."],
- [2025,'2025','TechWomen finalist','Mentorship and exchange program','Selected as a finalist for TechWomen, which empowers women in STEM through mentorship and professional exchange.']];
+ [2025,'2025','TechWomen finalist','Mentorship and exchange program','Selected as a finalist for TechWomen, which empowers women in STEM through mentorship and professional exchange.'],
+ [2026,'2026','Django Girls and EuroPython','Gulakandoz and Kraków','Led a Django Girls workshop for beginners in Gulakandoz, then joined the Python community at EuroPython in Kraków.']];
 const N=J.length,C=220,R=158,A0=135,SW=270,L=R*SW*Math.PI/180,dsvg=$('#dsvg'),dial=$('#dial');
 const ang=i=>A0+i*SW/(N-1),pt=(a,r)=>[(C+r*Math.cos(a*Math.PI/180)).toFixed(1),(C+r*Math.sin(a*Math.PI/180)).toFixed(1)];
 const arcD=(()=>{const[x0,y0]=pt(A0,R),[x1,y1]=pt(A0+SW,R);return `M${x0} ${y0}A${R} ${R} 0 1 1 ${x1} ${y1}`})();
@@ -620,6 +702,18 @@ const setN=n=>{bign.textContent=n;bign.dataset.g=n;ck.textContent=String(n).padS
 lis.forEach((li,i)=>{li.addEventListener('mouseenter',()=>setN(i+1));li.addEventListener('mouseleave',()=>setN(lis.length))});
 const nIO=new IntersectionObserver(([e])=>{if(e.isIntersecting){nIO.disconnect();if(RM)return;lis.forEach(l=>l.classList.remove('lit'));let k=0;setN(0);const t=setInterval(()=>{lis[k].classList.add('lit');setN(k+1);k++;if(k>=lis.length)clearInterval(t)},380)}},{threshold:.4});
 nIO.observe($('#certs'));
+
+/* gallery viewer: the thumbnail shows at once, the large file replaces it when it arrives */
+const gis=$$('.gi'),lb=$('#lb'),lbi=$('#lbi');let gi=0;
+const gGo=i=>{gi=(i+gis.length)%gis.length;const a=gis[gi],th=$('img',a),big=`img/${a.dataset.img}-${slow?800:1400}`;
+ lbi.style.setProperty('--ar',a.style.getPropertyValue('--ar'));lbi.style.backgroundImage=a.style.getPropertyValue('--ph');lbi.src=th.currentSrc||th.src;lbi.alt=th.alt;
+ $('#lbn').textContent=String(gi+1).padStart(2,'0')+' / '+gis.length;$('#lbc').textContent=$('span',a).textContent;
+ const im=new Image(),k=gi,put=()=>{if(k===gi)lbi.src=im.src};im.onload=put;im.onerror=()=>{im.onerror=null;im.src=big+'.webp'};im.src=big+'.avif'};
+gis.forEach((a,i)=>a.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();gGo(i);lb.showModal()}));
+$('#lbp').addEventListener('click',()=>gGo(gi-1));$('#lbx').addEventListener('click',()=>gGo(gi+1));$('#lbq').addEventListener('click',()=>lb.close());
+lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')gGo(gi-1);if(e.key==='ArrowRight')gGo(gi+1)});
+lb.addEventListener('click',e=>{if(e.target===lb||e.target.tagName==='FIGURE')lb.close()});
+let lx=null;lbi.addEventListener('pointerdown',e=>{lx=e.clientX;e.preventDefault()});lbi.addEventListener('pointerup',e=>{if(lx===null)return;const d=e.clientX-lx;lx=null;if(Math.abs(d)>40)gGo(gi+(d<0?1:-1))});
 
 /* contact */
 const mst=$('#mst');
